@@ -1,6 +1,6 @@
 # Routbreak: A practical tutorial on outbreak risk in connected populations
 
-## 1. Introduction and installation
+## Introduction and installation
 
 ### What does Routbreak calculate?
 
@@ -31,7 +31,7 @@ suggested package available from CRAN. Its bundled POLYMOD survey lets
 the example run offline; Routbreak does not download or redistribute
 those records.
 
-## 2. A minimal reproduction matrix
+## A minimal reproduction matrix
 
 ### How is a connected population represented?
 
@@ -79,7 +79,7 @@ stopifnot(
 )
 ```
 
-## 3. Basic Routbreak metrics
+## Basic Routbreak metrics
 
 ### What does one introduction imply for each community?
 
@@ -127,7 +127,7 @@ different parts of the connected transmission system. `R_local` alone
 misses exported transmission, while `R_total` does not account for the
 future paths reached by those exported infections.
 
-## 4. Compare the reproduction metrics
+## Compare the reproduction metrics
 
 ### How does outbreak probability vary by introduction community?
 
@@ -210,7 +210,7 @@ and
 [estimation](https://peasantxuan.github.io/Routbreak/articles/estimating-rob.md)
 tutorials.
 
-## 5. Survey-data example: age-structured contacts in Italy
+## Survey-data example: age-structured contacts in Italy
 
 ### How is the Italian contact matrix constructed?
 
@@ -430,36 +430,38 @@ local({
   par(mar = c(4.8, 4.2, 3.2, 0.8))
   x_age <- seq_len(nrow(result_italy))
   matplot(
-    x_age, result_italy[c("R_ob", "R_local")], type = "o",
-    pch = c(16, 17), lty = c(1, 2), lwd = 2,
-    col = c("#0072B2", "#D55E00"), xaxt = "n",
-    ylim = range(result_italy[c("R_ob", "R_local", "R_ref")]),
+    x_age, result_italy[c("R_ob", "R_total", "R_local")], type = "o",
+    pch = c(16, 15, 17), lty = c(1, 2, 3), lwd = 2,
+    col = c("#0072B2", "#6A51A3", "#D55E00"), xaxt = "n",
+    ylim = range(result_italy[c("R_ob", "R_total", "R_local", "R_ref")]),
     xlab = "Source age group at introduction", ylab = "Reproduction ratio"
   )
-  abline(h = unique(result_italy$R_ref), lwd = 2, lty = 3, col = "#009E73")
+  abline(h = unique(result_italy$R_ref), lwd = 2, lty = 4, col = "#009E73")
   axis(1, at = x_age, labels = result_italy$community, las = 2, cex.axis = 0.72)
   legend(
     "top", inset = c(0, -0.25), xpd = NA, horiz = TRUE,
-    legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
-    col = c("#0072B2", "#D55E00", "#009E73"),
-    lty = c(1, 2, 3), pch = c(16, 17, NA), lwd = 2, bty = "n"
+    legend = c(expression(R[ob]), expression(R[total]), expression(R[local]), expression(R[ref])),
+    col = c("#0072B2", "#6A51A3", "#D55E00", "#009E73"),
+    lty = c(1, 2, 3, 4), pch = c(16, 15, 17, NA), lwd = 2, bty = "n"
   )
 })
 ```
 
-![Age-specific outbreak and local reproduction ratios for the
+![Age-specific outbreak, total, and local reproduction ratios for the
 illustrative Italian POLYMOD scenario. The horizontal line is the chosen
 system-level reference reproduction ratio of
 1.5.](routbreak-practical-tutorial_files/figure-html/polymod-reproduction-plot-1.png)
 
-Age-specific outbreak and local reproduction ratios for the illustrative
-Italian POLYMOD scenario. The horizontal line is the chosen system-level
-reference reproduction ratio of 1.5.
+Age-specific outbreak, total, and local reproduction ratios for the
+illustrative Italian POLYMOD scenario. The horizontal line is the chosen
+system-level reference reproduction ratio of 1.5.
 
-`R_local` counts infections that remain within the source age group.
-`R_ob` uses the entire age-connected system and conditions on whether
-transmission survives. The common `R_ref` remains a property of the full
-17-group matrix.
+`R_local` counts infections that remain within the source age group;
+`R_total` counts its infections across all destination age groups.
+`R_ob` conditions on whether transmission survives. In this example, the
+Spearman rank correlation between `R_ob` and `R_total` is 0.985, so
+their rankings are closely aligned. The common `R_ref` remains a
+property of the full 17-group matrix.
 
 **Assumptions.** This example uses an unsymmetrized mean contact matrix
 from the Italian POLYMOD survey sample and a Poisson multitype branching
@@ -478,7 +480,7 @@ Package versions used to generate this example:
     #> 1  Routbreak   0.3.0
     #> 2 socialmixr   0.7.0
 
-## 6. Use your own matrix
+## Use your own matrix
 
 ### What information must a matrix provide?
 

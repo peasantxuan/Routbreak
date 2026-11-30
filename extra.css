@@ -6,7 +6,8 @@
 
 body {
   color: #263746;
-  line-height: 1.62;
+  font-size: 1rem;
+  line-height: 1.68;
 }
 
 html,
@@ -36,11 +37,55 @@ h3 {
   border-bottom: 0;
 }
 
+.template-article main {
+  max-width: 860px;
+}
+
+.template-article main h2 {
+  margin-top: 2.5rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1px solid #dce8eb;
+}
+
+.template-article main h3 {
+  margin-top: 1.7rem;
+}
+
+.template-article main p,
+.template-article main li {
+  max-width: 76ch;
+}
+
+.template-article main figure,
+.template-article main .figure {
+  margin: 1.35rem auto 2rem;
+}
+
+.template-article main figcaption,
+.template-article main .caption {
+  color: #526576;
+  font-size: 0.94rem;
+  line-height: 1.5;
+  margin-top: 0.45rem;
+}
+
+.template-article main table {
+  width: auto;
+  max-width: 100%;
+}
+
+.template-article main .math,
+.template-article main .MathJax {
+  overflow-x: auto;
+  max-width: 100%;
+}
+
 pre {
   border: 1px solid #dce8eb;
   border-radius: 0.45rem;
   max-width: 100%;
   overflow-x: auto;
+  line-height: 1.5;
 }
 
 img,

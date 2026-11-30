@@ -1,13 +1,24 @@
 # Routbreak
 
+### Outbreak reproduction ratios in structured populations
+
 [![R-CMD-check](https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml)
 [![Documentation](https://img.shields.io/badge/docs-pkgdown-087a8c.svg)](https://peasantxuan.github.io/Routbreak/)
 
-Routbreak provides tools to quantify epidemic emergence risk in
-structured populations using multitype branching processes. `R_ref`
-describes the global reproduction threshold, whereas outbreak
-probability and `R_ob` depend on the population group in which infection
-is introduced.
+Routbreak calculates introduction-specific epidemic emergence
+probabilities and outbreak reproduction ratios using multitype branching
+processes. `R_ref` describes the global reproduction threshold. Outbreak
+probability and `R_ob` describe the risk for an introduction into a
+particular population group.
+
+[Get
+started](https://peasantxuan.github.io/Routbreak/articles/getting-started.html)
+· [Practical
+tutorial](https://peasantxuan.github.io/Routbreak/articles/routbreak-practical-tutorial.html)
+· [Function
+reference](https://peasantxuan.github.io/Routbreak/reference/) ·
+[Advanced
+inference](https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html)
 
 The package supports Poisson and independent-edge negative-binomial
 offspring models, matrix diagnostics, and independent-entry

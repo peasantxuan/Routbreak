@@ -34,20 +34,24 @@
 
     <div id="navbar" class="collapse navbar-collapse ms-3">
       <ul class="navbar-nav me-auto">
-<li class="nav-item"><a class="nav-link" href="articles/getting-started.html">Get started</a></li>
-<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
+<li class="active nav-item"><a class="nav-link" href="index.html">Home</a></li>
+<li class="nav-item dropdown">
+  <button class="nav-link dropdown-toggle" type="button" id="dropdown-get-started" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Get started</button>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-get-started">
+<li><a class="dropdown-item" href="articles/getting-started.html">Getting started</a></li>
+    <li><a class="dropdown-item" href="articles/routbreak-practical-tutorial.html">Practical tutorial</a></li>
+  </ul>
+</li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><h6 class="dropdown-header" data-toc-skip>Advanced</h6></li>
-    <li><a class="dropdown-item" href="articles/negative-binomial.html">Overdispersed offspring distributions</a></li>
-    <li><a class="dropdown-item" href="articles/estimating-rob.html">Estimating outbreak reproduction ratios</a></li>
-    <li><h6 class="dropdown-header" data-toc-skip>Applications</h6></li>
-    <li><a class="dropdown-item" href="articles/routbreak-practical-tutorial.html">Practical tutorial with Italian POLYMOD contacts</a></li>
+<li><a class="dropdown-item" href="articles/negative-binomial.html">Negative-binomial offspring</a></li>
+    <li><a class="dropdown-item" href="articles/estimating-rob.html">Estimating R_ob</a></li>
+    <li><a class="dropdown-item" href="articles/about.html">About Routbreak</a></li>
   </ul>
 </li>
+<li class="nav-item"><a class="nav-link" href="reference/index.html">Reference</a></li>
 <li class="nav-item"><a class="nav-link" href="news/index.html">Changelog</a></li>
-<li class="nav-item"><a class="nav-link" href="articles/about.html">About</a></li>
       </ul>
 <ul class="navbar-nav">
 <li class="nav-item"><form class="form-inline" role="search">
@@ -64,9 +68,14 @@
   <main id="main" class="col-md-9"><div class="section level1">
 <div class="page-header"><h1 id="routbreak">Routbreak<a class="anchor" aria-label="anchor" href="#routbreak"></a>
 </h1></div>
+<div class="section level3">
+<h3 id="outbreak-reproduction-ratios-in-structured-populations">Outbreak reproduction ratios in structured populations<a class="anchor" aria-label="anchor" href="#outbreak-reproduction-ratios-in-structured-populations"></a>
+</h3>
 <p><a href="https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://peasantxuan.github.io/Routbreak/"><img src="https://img.shields.io/badge/docs-pkgdown-087a8c.svg" alt="Documentation"></a></p>
-<p>Routbreak provides tools to quantify epidemic emergence risk in structured populations using multitype branching processes. <code>R_ref</code> describes the global reproduction threshold, whereas outbreak probability and <code>R_ob</code> depend on the population group in which infection is introduced.</p>
+<p>Routbreak calculates introduction-specific epidemic emergence probabilities and outbreak reproduction ratios using multitype branching processes. <code>R_ref</code> describes the global reproduction threshold. Outbreak probability and <code>R_ob</code> describe the risk for an introduction into a particular population group.</p>
+<p><a href="https://peasantxuan.github.io/Routbreak/articles/getting-started.html">Get started</a> · <a href="https://peasantxuan.github.io/Routbreak/articles/routbreak-practical-tutorial.html">Practical tutorial</a> · <a href="https://peasantxuan.github.io/Routbreak/reference/">Function reference</a> · <a href="https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html">Advanced inference</a></p>
 <p>The package supports Poisson and independent-edge negative-binomial offspring models, matrix diagnostics, and independent-entry Poisson–Gamma inference from early transmission data.</p>
+</div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
 </h2>

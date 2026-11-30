@@ -1,5 +1,17 @@
 # Getting started with Routbreak
 
+## Install Routbreak
+
+Routbreak is available from its public GitHub repository. Install it
+once, then load it in each new R session:
+
+``` r
+
+install.packages("remotes")
+remotes::install_github("peasantxuan/Routbreak")
+library(Routbreak)
+```
+
 ## Start with a complete analysis
 
 Routbreak describes the stochastic early phase of an epidemic in
@@ -85,19 +97,37 @@ example.](getting-started_files/figure-html/first-probability-plot-1.png)
 Outbreak probability for an introduction into each community in the
 hypothetical example.
 
-## Installation
-
-Routbreak is not yet available from CRAN. Install it from the public
-GitHub repository with:
-
 ``` r
 
-install.packages("remotes")
-remotes::install_github("peasantxuan/Routbreak")
+local({
+  old_par <- par(no.readonly = TRUE)
+  on.exit(par(old_par), add = TRUE)
+  par(mar = c(4.2, 4.2, 3.2, 0.8))
+  x <- seq_len(nrow(risk))
+  matplot(x, risk[c("R_ob", "R_local")], type = "o", xaxt = "n",
+          pch = c(16, 17), lty = c(1, 2), lwd = 2,
+          col = c("#0072B2", "#D55E00"),
+          ylim = range(risk[c("R_ob", "R_local", "R_ref")]),
+          xlab = "Introduction community", ylab = "Reproduction ratio")
+  abline(h = unique(risk$R_ref), col = "#009E73", lty = 3, lwd = 2)
+  axis(1, at = x, labels = risk$community)
+  legend("top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
+         legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
+         col = c("#0072B2", "#D55E00", "#009E73"),
+         lty = c(1, 2, 3), pch = c(16, 17, NA), lwd = 2, bty = "n")
+})
 ```
 
+![Outbreak, local, and system-level reproduction ratios for the
+hypothetical three-community
+matrix.](getting-started_files/figure-html/first-ratio-plot-1.png)
+
+Outbreak, local, and system-level reproduction ratios for the
+hypothetical three-community matrix.
+
 The [package website](https://peasantxuan.github.io/Routbreak/) provides
-the current function reference and tutorials.
+the current function reference and the [practical Italian contact-data
+tutorial](https://peasantxuan.github.io/Routbreak/articles/routbreak-practical-tutorial.md).
 
 ## The four reproduction quantities
 
