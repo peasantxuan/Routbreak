@@ -68,9 +68,12 @@ outbreak probability (0.236). Within-city transmission alone misses the
 full network paths available to an introduced infection.
 
 Central and Coast both have the same `R_total` (1.075), yet their
-outbreak probabilities are 0.175 and 0.149, respectively. The
-destinations reached by secondary infections influence whether the chain
-ultimately survives.
+outbreak probabilities are 0.175 and 0.149, respectively. Central sends
+0.085 expected infections to North and 0.040 to Coast, exporting 0.125
+in total. Coast sends only 0.005 to North and 0.030 to Central,
+exporting 0.035. North has the highest outbreak probability here. Thus,
+even when `R_total` is identical, the destinations reached by secondary
+infections affect transmission-chain survival.
 
 `R_ref` characterizes the global epidemic threshold, whereas `R_ob`
 characterizes survival-conditioned reproduction following an
@@ -83,19 +86,28 @@ local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
   x <- seq_len(nrow(risk))
+  probabilities <- risk$outbreak_probability
+  probability_upper <- min(
+    1, max(0.10, ceiling(max(probabilities) * 1.2 / 0.05) * 0.05)
+  )
+  probability_ticks <- pretty(c(0, probability_upper), n = 6)
+  probability_ticks <- probability_ticks[
+    probability_ticks >= 0 & probability_ticks <= probability_upper
+  ]
   par(mar = c(4.2, 4.2, 1.2, 0.8))
   plot(
-    x, risk$outbreak_probability,
+    x, probabilities,
     type = "p", pch = 16, cex = 1.35, col = "#0072B2", xaxt = "n",
-    ylim = c(0, 0.30), yaxt = "n", xlab = "Introduction community",
+    ylim = c(0, probability_upper), yaxt = "n", xlab = "Introduction community",
     ylab = "Outbreak probability"
   )
   axis(1, at = x, labels = risk$community)
-  axis(2, at = seq(0, 0.30, by = 0.05), las = 1)
+  axis(2, at = probability_ticks, las = 1)
   text(
-    x, risk$outbreak_probability,
-    labels = sprintf("%.3f", risk$outbreak_probability),
-    pos = 3, cex = 0.82, col = "#0072B2"
+    x, probabilities,
+    labels = sprintf("%.3f", probabilities),
+    pos = ifelse(probabilities > 0.88 * probability_upper, 1, 3),
+    cex = 0.82, col = "#0072B2"
   )
 })
 ```
@@ -114,10 +126,13 @@ local({
   on.exit(par(old_par), add = TRUE)
   par(mar = c(4.2, 4.2, 3.2, 0.8))
   x <- seq_len(nrow(risk))
+  ratio_range <- range(unlist(risk[c("R_ob", "R_local", "R_total", "R_ref")]))
+  ratio_padding <- max(0.08 * diff(ratio_range), 0.02)
+  ratio_limits <- ratio_range + c(-ratio_padding, ratio_padding)
   matplot(x, risk[c("R_ob", "R_local", "R_total")], type = "o", xaxt = "n", xlim = c(0.8, 3.2),
           pch = c(16, 17, 15), lty = c(1, 2, 3), lwd = 2,
           col = c("#0072B2", "#D55E00", "#6A51A3"),
-          ylim = c(0.9, 1.25),
+          ylim = ratio_limits,
           xlab = "Introduction community", ylab = "Reproduction ratio")
   abline(h = unique(risk$R_ref), col = "#009E73", lty = 4, lwd = 2)
   axis(1, at = x, labels = risk$community)
@@ -136,10 +151,14 @@ Outbreak, local, total, and system-level reproduction ratios for the
 weakly coupled cities.
 
 For Poisson offspring and positive outbreak probability,
-`R_ob = -log(1-p)/p` increases strictly with `p`. Thus `R_ob` and
-outbreak probability rank these cities in the same order. The plot
-compares the different meanings of the reproduction metrics, not
-independent risk rankings.
+`R_ob = -log(1-p)/p` is a strictly increasing transformation of `p`, so
+it gives exactly the same ordering of introduction locations. Its value
+is to express a survival-conditioned offspring contrast on a
+reproduction-ratio scale for direct comparison with `R_local`,
+`R_total`, and `R_ref`. For independent-edge negative-binomial
+offspring, `R_ob` is not generally determined by `p` alone, and the
+rankings can differ; see the [negative-binomial
+tutorial](https://peasantxuan.github.io/Routbreak/articles/negative-binomial.md).
 
 ## The four reproduction quantities
 
@@ -255,9 +274,9 @@ directed edges.
 ``` r
 
 edges <- data.frame(
-  source = c("North", "North", "Central", "Central"),
-  destination = c("North", "Central", "North", "Central"),
-  expected_infections = c(1.1, 0.2, 0.1, 0.9)
+  source = c("A", "A", "B", "B"),
+  destination = c("A", "B", "A", "B"),
+  expected_infections = c(1.1, 0.1, 0.2, 0.9)
 )
 
 as_rmatrix(
@@ -267,9 +286,9 @@ as_rmatrix(
   value = "expected_infections"
 )
 #>            source
-#> destination North Central
-#>     North     1.1     0.1
-#>     Central   0.2     0.9
+#> destination   A   B
+#>           A 1.1 0.2
+#>           B 0.1 0.9
 ```
 
 Rows of the resulting matrix are destinations and columns are sources.
