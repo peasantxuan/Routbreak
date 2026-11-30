@@ -33,6 +33,32 @@ h3 {
   letter-spacing: -0.012em;
 }
 
+.navbar-brand,
+.navbar-brand:hover,
+.navbar-brand:focus {
+  color: #ffffff;
+}
+
+html[data-bs-theme="dark"] {
+  --rt-navy: #e6f1f4;
+  --rt-soft: #20343b;
+}
+
+html[data-bs-theme="dark"] body {
+  color: #dce8ee;
+}
+
+html[data-bs-theme="dark"] .template-home main > p:first-of-type,
+html[data-bs-theme="dark"] .template-article main figcaption,
+html[data-bs-theme="dark"] .template-article main .caption {
+  color: #b8cbd5;
+}
+
+html[data-bs-theme="dark"] .template-article main h2,
+html[data-bs-theme="dark"] pre {
+  border-color: #48606b;
+}
+
 .navbar-brand::before {
   content: "";
   display: inline-block;
