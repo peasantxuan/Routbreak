@@ -62,16 +62,16 @@ html[data-bs-theme="dark"] pre {
 .navbar-brand::before {
   content: "";
   display: inline-block;
-  width: 36px;
-  height: 36px;
+  width: 40px;
+  height: 40px;
   margin-right: 0.55rem;
   vertical-align: middle;
   background: url("favicon.svg") center / contain no-repeat;
 }
 
 .template-home img.logo {
-  width: 220px;
-  max-width: 35vw;
+  width: 290px;
+  max-width: 60vw;
 }
 
 .template-home .readme-logo {
@@ -164,6 +164,14 @@ blockquote {
 }
 
 @media (max-width: 767px) {
+  .template-home img.logo {
+    float: none;
+    display: block;
+    width: 240px;
+    max-width: 70vw;
+    margin: 0 auto 1rem;
+  }
+
   .template-home main > p:first-of-type {
     font-size: 1.05rem;
   }

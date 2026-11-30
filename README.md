@@ -1,6 +1,6 @@
 # Routbreak
 
-<img class="readme-logo" src="https://raw.githubusercontent.com/peasantxuan/Routbreak/main/man/figures/logo.svg" alt="Routbreak hexagonal branching transmission logo" width="190">
+<img class="readme-logo" src="https://raw.githubusercontent.com/peasantxuan/Routbreak/main/man/figures/logo.svg" alt="Routbreak hexagonal branching transmission logo" width="250">
 
 ### Outbreak reproduction ratios in structured populations
 
