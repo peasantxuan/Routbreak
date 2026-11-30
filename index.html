@@ -5,6 +5,11 @@
 <meta http-equiv="X-UA-Compatible" content="IE=edge">
 <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <title>Routbreak | Epidemic emergence risk in structured populations • Routbreak</title>
+<!-- favicons --><link rel="icon" type="image/png" sizes="96x96" href="favicon-96x96.png">
+<link rel="icon" type="”image/svg+xml”" href="favicon.svg">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" sizes="any" href="favicon.ico">
+<link rel="manifest" href="site.webmanifest">
 <script src="lightswitch.js"></script><script src="deps/jquery-3.6.0/jquery-3.6.0.min.js"></script><meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
 <link href="deps/bootstrap-5.3.8/bootstrap.min.css" rel="stylesheet">
 <script src="deps/bootstrap-5.3.8/bootstrap.bundle.min.js"></script><link href="deps/font-awesome-6.5.2/css/all.min.css" rel="stylesheet">
@@ -15,6 +20,7 @@
 ">
 <meta property="og:description" content="Quantify outbreak probability and outbreak reproduction ratios with multitype branching-process models.
 ">
+<meta property="og:image" content="https://peasantxuan.github.io/Routbreak/logo.svg">
 <meta name="theme-color" content="#087a8c">
 </head>
 <body>
@@ -66,8 +72,11 @@
 </nav><div class="container template-home">
 <div class="row">
   <main id="main" class="col-md-9"><div class="section level1">
-<div class="page-header"><h1 id="routbreak">Routbreak<a class="anchor" aria-label="anchor" href="#routbreak"></a>
-</h1></div>
+<div class="page-header">
+<img src="logo.svg" class="logo" alt=""><h1 id="routbreak">Routbreak<a class="anchor" aria-label="anchor" href="#routbreak"></a>
+</h1>
+</div>
+<p><img class="readme-logo" src="https://raw.githubusercontent.com/peasantxuan/Routbreak/main/man/figures/logo.svg" alt="Routbreak hexagonal branching transmission logo" width="190"></p>
 <div class="section level3">
 <h3 id="outbreak-reproduction-ratios-in-structured-populations">Outbreak reproduction ratios in structured populations<a class="anchor" aria-label="anchor" href="#outbreak-reproduction-ratios-in-structured-populations"></a>
 </h3>
@@ -93,18 +102,16 @@
 <span></span>
 <span><span class="va">R</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>    <span class="fl">0.95</span>, <span class="fl">0.12</span>, <span class="fl">0.05</span>,</span>
-<span>    <span class="fl">0.35</span>, <span class="fl">0.85</span>, <span class="fl">0.12</span>,</span>
-<span>    <span class="fl">0.12</span>, <span class="fl">0.25</span>, <span class="fl">1.05</span></span>
+<span>    <span class="fl">1.010</span>, <span class="fl">0.085</span>, <span class="fl">0.005</span>,</span>
+<span>    <span class="fl">0.095</span>, <span class="fl">0.950</span>, <span class="fl">0.030</span>,</span>
+<span>    <span class="fl">0.095</span>, <span class="fl">0.040</span>, <span class="fl">1.040</span></span>
 <span>  <span class="op">)</span>,</span>
 <span>  nrow <span class="op">=</span> <span class="fl">3</span>,</span>
 <span>  byrow <span class="op">=</span> <span class="cn">TRUE</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"Central"</span>, <span class="st">"Coast"</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"Central"</span>, <span class="st">"Coast"</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
+<span><span class="va">community</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"Central"</span>, <span class="st">"Coast"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>destination <span class="op">=</span> <span class="va">community</span>, source <span class="op">=</span> <span class="va">community</span><span class="op">)</span></span>
 <span></span>
 <span><span class="fu"><a href="reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span></code></pre></div>
 <p>The returned table contains community-specific outbreak probabilities, outbreak reproduction ratios (<code>R_ob</code>), local and total reproduction ratios, and the common reference reproduction ratio (<code>R_ref</code>).</p>

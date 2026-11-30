@@ -125,7 +125,10 @@ comparison <- do.call(rbind, lapply(omega_grid, function(omega) {
 }))
 
 colors <- c("#0072B2", "#D55E00")
-old_par <- par(mfrow = c(1, 2), mar = c(4.2, 4.2, 1.5, 0.8))
+local({
+old_par <- par(no.readonly = TRUE)
+on.exit(par(old_par), add = TRUE)
+par(mfrow = c(1, 2), mar = c(4.2, 4.2, 1.5, 0.8))
 plot(
   NA, xlim = range(omega_grid),
   ylim = range(comparison$outbreak_probability),
@@ -147,6 +150,7 @@ for (name in community) {
   lines(comparison$omega[selected], comparison$R_ob[selected],
         type = "o", col = colors[match(name, community)])
 }
+})
 ```
 
 ![For a fixed mean reproduction matrix, increasing independent-edge
@@ -157,11 +161,6 @@ ratios.](negative-binomial_files/figure-html/dispersion-grid-1.png)
 For a fixed mean reproduction matrix, increasing independent-edge
 overdispersion reduces emergence probability and changes
 survival-conditioned outbreak reproduction ratios.
-
-``` r
-
-par(old_par)
-```
 
 The curves should be interpreted jointly. A higher conditional ratio
 does not mean that emergence is more likely; it describes the stronger

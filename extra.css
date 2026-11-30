@@ -33,6 +33,25 @@ h3 {
   letter-spacing: -0.012em;
 }
 
+.navbar-brand::before {
+  content: "";
+  display: inline-block;
+  width: 36px;
+  height: 36px;
+  margin-right: 0.55rem;
+  vertical-align: middle;
+  background: url("favicon.svg") center / contain no-repeat;
+}
+
+.template-home img.logo {
+  width: 220px;
+  max-width: 35vw;
+}
+
+.template-home .readme-logo {
+  display: none;
+}
+
 .page-header {
   border-bottom: 0;
 }
