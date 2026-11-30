@@ -1,5 +1,7 @@
 # Routbreak
 
+<img class="readme-logo" src="https://raw.githubusercontent.com/peasantxuan/Routbreak/main/man/figures/logo.svg" alt="Routbreak hexagonal branching transmission logo" width="190">
+
 ### Outbreak reproduction ratios in structured populations
 
 [![R-CMD-check](https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml/badge.svg)](https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml)
@@ -38,18 +40,16 @@ library(Routbreak)
 
 R <- matrix(
   c(
-    0.95, 0.12, 0.05,
-    0.35, 0.85, 0.12,
-    0.12, 0.25, 1.05
+    1.010, 0.085, 0.005,
+    0.095, 0.950, 0.030,
+    0.095, 0.040, 1.040
   ),
   nrow = 3,
   byrow = TRUE
 )
 
-dimnames(R) <- list(
-  c("North", "Central", "Coast"),
-  c("North", "Central", "Coast")
-)
+community <- c("North", "Central", "Coast")
+dimnames(R) <- list(destination = community, source = community)
 
 rob_table(R)
 ```

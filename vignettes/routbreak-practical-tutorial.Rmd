@@ -67,9 +67,9 @@ community <- c("North", "Central", "Coast")
 
 R <- matrix(
   c(
-    0.95, 0.12, 0.05,
-    0.35, 0.85, 0.12,
-    0.12, 0.25, 1.05
+    1.010, 0.085, 0.005,
+    0.095, 0.950, 0.030,
+    0.095, 0.040, 1.040
   ),
   nrow = 3,
   byrow = TRUE,
@@ -133,7 +133,7 @@ those exported infections.
 
 ### How does outbreak probability vary by introduction community?
 
-```{r basic-probability-plot, fig.width=5.2, fig.height=3.1, out.width="520px", fig.align="center", fig.cap="Outbreak probability for an introduction into each community in the hypothetical three-community system."}
+```{r basic-probability-plot, fig.width=5.2, fig.height=3.1, out.width="70%", fig.align="center", fig.cap="Outbreak probability for an introduction into each community in the hypothetical three-community system."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -141,11 +141,12 @@ local({
   x <- seq_len(nrow(risk))
   plot(
     x, risk$outbreak_probability,
-    type = "o", pch = 16, lwd = 2, col = "#0072B2", xaxt = "n",
-    ylim = c(0, 1), xlab = "Introduction community",
+    type = "p", pch = 16, cex = 1.35, col = "#0072B2", xaxt = "n",
+    ylim = c(0, 0.30), yaxt = "n", xlab = "Introduction community",
     ylab = "Outbreak probability"
   )
   axis(1, at = x, labels = risk$community)
+  axis(2, at = seq(0, 0.30, by = 0.05), las = 1)
   text(
     x, risk$outbreak_probability,
     labels = sprintf("%.3f", risk$outbreak_probability),
@@ -164,7 +165,7 @@ and therefore share one `R_ref`.
 The following plot compares the introduction-specific and local quantities
 with the common system-level reference value.
 
-```{r basic-comparison-plot, fig.width=5.4, fig.height=3.1, out.width="540px", fig.align="center", fig.cap="Outbreak, local, and reference reproduction ratios for the hypothetical three-community system."}
+```{r basic-comparison-plot, fig.width=5.6, fig.height=3.3, out.width="75%", fig.align="center", fig.cap="Outbreak, local, total, and reference reproduction ratios for the hypothetical three-community system."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -172,19 +173,19 @@ local({
   par(mar = c(4.2, 4.2, 3.2, 0.8))
   x <- seq_along(community)
   matplot(
-    x, cbind(risk$R_ob, risk$R_local), type = "o",
-    pch = c(16, 17), lty = c(1, 2), lwd = 2,
-    col = c("#0072B2", "#D55E00"), xaxt = "n",
-    ylim = range(risk[, c("R_ob", "R_local", "R_ref")]),
+    x, cbind(risk$R_ob, risk$R_local, risk$R_total), type = "o",
+    pch = c(16, 17, 15), lty = c(1, 2, 3), lwd = 2,
+    col = c("#0072B2", "#D55E00", "#6A51A3"), xaxt = "n", xlim = c(0.8, 3.2),
+    ylim = c(0.9, 1.25),
     xlab = "Introduction community", ylab = "Reproduction ratio"
   )
-  abline(h = unique(risk$R_ref), lwd = 2, lty = 3, col = "#009E73")
+  abline(h = unique(risk$R_ref), lwd = 2, lty = 4, col = "#009E73")
   axis(1, at = x, labels = risk$community)
   legend(
     "top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
-    legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
-    col = c("#0072B2", "#D55E00", "#009E73"), lty = c(1, 2, 3),
-    pch = c(16, 17, NA), lwd = 2, bty = "n"
+    legend = c(expression(R[ob]), expression(R[local]), expression(R[total]), expression(R[ref])),
+    col = c("#0072B2", "#D55E00", "#6A51A3", "#009E73"), lty = c(1, 2, 3, 4),
+    pch = c(16, 17, 15, NA), lwd = 2, bty = "n"
   )
 })
 ```
@@ -340,7 +341,7 @@ rank correlation with the age-specific metrics.
 
 ### How does outbreak probability vary by introduction age group?
 
-```{r polymod-probability-plot, fig.width=7.4, fig.height=3.6, out.width="820px", eval=has_socialmixr, fig.cap="Illustrative outbreak probability by introduction age group after scaling the Italian POLYMOD contact matrix to a reference reproduction ratio of 1.5."}
+```{r polymod-probability-plot, fig.width=7.4, fig.height=3.6, out.width="100%", eval=has_socialmixr, fig.cap="Illustrative outbreak probability by introduction age group after scaling the Italian POLYMOD contact matrix to a reference reproduction ratio of 1.5."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -368,7 +369,7 @@ epidemic.
 
 ### How do the age-specific reproduction ratios compare?
 
-```{r polymod-reproduction-plot, fig.width=7.4, fig.height=3.7, out.width="820px", eval=has_socialmixr, fig.cap="Age-specific outbreak, total, and local reproduction ratios for the illustrative Italian POLYMOD scenario. The horizontal line is the chosen system-level reference reproduction ratio of 1.5."}
+```{r polymod-reproduction-plot, fig.width=7.4, fig.height=3.7, out.width="100%", eval=has_socialmixr, fig.cap="Age-specific outbreak, total, and local reproduction ratios for the illustrative Italian POLYMOD scenario. The horizontal line is the chosen system-level reference reproduction ratio of 1.5."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)

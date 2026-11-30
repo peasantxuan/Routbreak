@@ -2,6 +2,7 @@
 ^_pkgdown\.yml$
 ^pkgdown$
 ^docs$
+^preview-pdfs$
 ^tmp$
 ^\.github$
 ^vignettes/routbreak-practical-tutorial\.Rmd$

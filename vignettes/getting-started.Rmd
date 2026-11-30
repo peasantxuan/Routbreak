@@ -34,15 +34,17 @@ remotes::install_github("peasantxuan/Routbreak")
 library(Routbreak)
 ```
 
-## Start with a complete analysis
+## Define a weakly coupled city network
 
 Routbreak describes the stochastic early phase of an epidemic in connected
 communities. The reproduction matrix uses **destination rows and source
 columns**: `R[i, j]` is the expected number of infections in community `i`
 caused by one infected individual in community `j`.
 
-The following hypothetical three-community system is supercritical and
-strongly connected. Copy the complete block into a fresh R session after
+The following hypothetical three-city system is supercritical and
+weakly coupled. Every directed connection exists, but each cross-city
+entry is less than one tenth of its source city's within-city entry.
+Copy the complete block into a fresh R session after
 installing the package.
 
 ```{r first-analysis}
@@ -51,9 +53,9 @@ library(Routbreak)
 community <- c("North", "Central", "Coast")
 R <- matrix(
   c(
-    0.95, 0.12, 0.05,
-    0.35, 0.85, 0.12,
-    0.12, 0.25, 1.05
+    1.010, 0.085, 0.005,
+    0.095, 0.950, 0.030,
+    0.095, 0.040, 1.040
   ),
   nrow = 3,
   byrow = TRUE,
@@ -78,14 +80,30 @@ source community:
 - `R_ref` is the spectral radius of the complete system and therefore has the
   same value in every row.
 
-The three introduction locations have positive but unequal outbreak
-probabilities. `R_local` alone does not rank their epidemic risk because it
-ignores where exported infections go. `R_ob` is also not a community-specific
-replacement for `R_ref`: it describes survival-conditioned offspring for a
-particular introduction location, whereas `R_ref` characterizes growth of the
-whole coupled system.
+Coast has the highest `R_local`
+(`r sprintf("%.2f", risk$R_local[risk$community == "Coast"])`), yet the lowest
+outbreak probability
+(`r sprintf("%.3f", risk$outbreak_probability[risk$community == "Coast"])`).
+North has a lower `R_local`
+(`r sprintf("%.2f", risk$R_local[risk$community == "North"])`), but a higher
+outbreak probability
+(`r sprintf("%.3f", risk$outbreak_probability[risk$community == "North"])`).
+Within-city transmission alone misses the full
+network paths available to an introduced infection.
 
-```{r first-probability-plot, fig.width=5.2, fig.height=3.1, out.width="520px", fig.cap="Outbreak probability for an introduction into each community in the hypothetical example."}
+Central and Coast both have the same `R_total`
+(`r sprintf("%.3f", risk$R_total[risk$community == "Central"])`),
+yet their outbreak probabilities are
+`r sprintf("%.3f", risk$outbreak_probability[risk$community == "Central"])`
+and `r sprintf("%.3f", risk$outbreak_probability[risk$community == "Coast"])`,
+respectively. The destinations reached by secondary
+infections influence whether the chain ultimately survives.
+
+`R_ref` characterizes the global epidemic threshold, whereas `R_ob`
+characterizes survival-conditioned reproduction following an introduction
+into a particular community. The two quantities answer different questions.
+
+```{r first-probability-plot, fig.width=5.2, fig.height=3.1, out.width="70%", fig.cap="Outbreak probability for an introduction into each community in the hypothetical example."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -93,11 +111,12 @@ local({
   par(mar = c(4.2, 4.2, 1.2, 0.8))
   plot(
     x, risk$outbreak_probability,
-    type = "o", pch = 16, lwd = 2, col = "#0072B2", xaxt = "n",
-    ylim = c(0, 1), xlab = "Introduction community",
+    type = "p", pch = 16, cex = 1.35, col = "#0072B2", xaxt = "n",
+    ylim = c(0, 0.30), yaxt = "n", xlab = "Introduction community",
     ylab = "Outbreak probability"
   )
   axis(1, at = x, labels = risk$community)
+  axis(2, at = seq(0, 0.30, by = 0.05), las = 1)
   text(
     x, risk$outbreak_probability,
     labels = sprintf("%.3f", risk$outbreak_probability),
@@ -106,28 +125,30 @@ local({
 })
 ```
 
-```{r first-ratio-plot, fig.width=5.4, fig.height=3.1, out.width="540px", fig.cap="Outbreak, local, and system-level reproduction ratios for the hypothetical three-community matrix."}
+```{r first-ratio-plot, fig.width=5.6, fig.height=3.3, out.width="75%", fig.cap="Outbreak, local, total, and system-level reproduction ratios for the weakly coupled cities."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
   par(mar = c(4.2, 4.2, 3.2, 0.8))
   x <- seq_len(nrow(risk))
-  matplot(x, risk[c("R_ob", "R_local")], type = "o", xaxt = "n",
-          pch = c(16, 17), lty = c(1, 2), lwd = 2,
-          col = c("#0072B2", "#D55E00"),
-          ylim = range(risk[c("R_ob", "R_local", "R_ref")]),
+  matplot(x, risk[c("R_ob", "R_local", "R_total")], type = "o", xaxt = "n", xlim = c(0.8, 3.2),
+          pch = c(16, 17, 15), lty = c(1, 2, 3), lwd = 2,
+          col = c("#0072B2", "#D55E00", "#6A51A3"),
+          ylim = c(0.9, 1.25),
           xlab = "Introduction community", ylab = "Reproduction ratio")
-  abline(h = unique(risk$R_ref), col = "#009E73", lty = 3, lwd = 2)
+  abline(h = unique(risk$R_ref), col = "#009E73", lty = 4, lwd = 2)
   axis(1, at = x, labels = risk$community)
   legend("top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
-         legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
-         col = c("#0072B2", "#D55E00", "#009E73"),
-         lty = c(1, 2, 3), pch = c(16, 17, NA), lwd = 2, bty = "n")
+         legend = c(expression(R[ob]), expression(R[local]), expression(R[total]), expression(R[ref])),
+         col = c("#0072B2", "#D55E00", "#6A51A3", "#009E73"),
+         lty = c(1, 2, 3, 4), pch = c(16, 17, 15, NA), lwd = 2, bty = "n")
 })
 ```
 
-The [package website](https://peasantxuan.github.io/Routbreak/) provides the
-current function reference and the [practical Italian contact-data tutorial](routbreak-practical-tutorial.html).
+For Poisson offspring and positive outbreak probability,
+`R_ob = -log(1-p)/p` increases strictly with `p`. Thus `R_ob` and outbreak
+probability rank these cities in the same order. The plot compares the
+different meanings of the reproduction metrics, not independent risk rankings.
 
 ## The four reproduction quantities
 
@@ -164,7 +185,7 @@ therefore not, by itself, evidence that a community benefits from network
 connections. Compare its magnitude and spatial variation across introduction
 locations and with `R_local`, `R_total`, and the common `R_ref`.
 
-## Change overall transmissibility
+## Further exploration: change overall transmissibility
 
 `scale_to_rref()` changes the system-level reproduction ratio without changing
 the relative entries of the matrix.
@@ -177,7 +198,10 @@ scaled_results <- do.call(rbind, lapply(targets, function(target) {
 }))
 
 colors <- c("#0072B2", "#D55E00", "#009E73")
-old_par <- par(mfrow = c(1, 2), mar = c(4.2, 4.2, 1.5, 0.8))
+local({
+old_par <- par(no.readonly = TRUE)
+on.exit(par(old_par), add = TRUE)
+par(mfrow = c(1, 2), mar = c(4.2, 4.2, 1.5, 0.8))
 plot(
   NA, xlim = range(targets),
   ylim = c(0, max(scaled_results$outbreak_probability)),
@@ -204,7 +228,7 @@ for (name in community) {
   )
 }
 legend("topleft", community, col = colors, lty = 1, pch = 1, bty = "n")
-par(old_par)
+})
 ```
 
 Below threshold, an irreducible primitive Poisson matrix has zero outbreak
@@ -218,28 +242,22 @@ the surviving process differ.
 as directed edges.
 
 ```{r long-format}
-edges <- expand.grid(
-  destination = community,
-  source = community,
-  stringsAsFactors = FALSE
-)
-edges$mean_offspring <- mapply(
-  function(destination, source) R[destination, source],
-  edges$destination,
-  edges$source
+edges <- data.frame(
+  source = c("North", "North", "Central", "Central"),
+  destination = c("North", "Central", "North", "Central"),
+  expected_infections = c(1.1, 0.2, 0.1, 0.9)
 )
 
-R_from_long <- as_rmatrix(
+as_rmatrix(
   edges,
   source = "source",
   destination = "destination",
-  value = "mean_offspring",
-  communities = community
+  value = "expected_infections"
 )
-identical(R_from_long, R)
 ```
 
-By default, every directed pair must be present. An explicit row with value
+Rows of the resulting matrix are destinations and columns are sources. By
+default, every directed pair must be present. An explicit row with value
 zero creates a zero entry; an absent row is treated as unobserved and causes an
 error. Set `missing = "zero"` only when the scientific data definition makes
 absence equivalent to zero.
@@ -248,14 +266,11 @@ absence equivalent to zero.
 
 ```{r diagnostics}
 is_irreducible(R)
-matrix_diagnostics(R)
 ```
 
-The component diagnostic identifies reducible matrices and reports each
-strongly connected component's cyclic period. A period of one is primitive.
-Periodicity matters for the generation-limit continuation below threshold;
-Routbreak does not replace a non-existent limit for an imprimitive matrix with
-an arbitrary cycle average.
+`TRUE` means every city is reachable from every other through directed
+transmission paths. See [`matrix_diagnostics()`](../reference/matrix_diagnostics.html)
+for a more detailed structural report.
 
 ## Assumptions and supported cases
 

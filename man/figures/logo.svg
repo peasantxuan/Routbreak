@@ -1,0 +1,383 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<svg
+   width="788"
+   height="810"
+   viewBox="0 0 788 810"
+   role="img"
+   aria-labelledby="logo-title logo-desc"
+   version="1.1"
+   id="svg48"
+   sodipodi:docname="Routbreak_logo_reference_match.svg"
+   xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+   xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+   xmlns="http://www.w3.org/2000/svg"
+   xmlns:svg="http://www.w3.org/2000/svg">
+  <sodipodi:namedview
+     id="namedview48"
+     pagecolor="#ffffff"
+     bordercolor="#000000"
+     borderopacity="0.25"
+     inkscape:showpageshadow="2"
+     inkscape:pageopacity="0.0"
+     inkscape:pagecheckerboard="0"
+     inkscape:deskcolor="#d1d1d1" />
+  <title
+     id="logo-title">Routbreak — branching process and connected populations logo</title>
+  <desc
+     id="logo-desc">Teal-bordered hexagon featuring a branching epidemic transmission tree: surviving transmission paths in orange and terminated paths as hollow nodes, mathematical R ob on the right, and Routbreak wordmark above teal waves.</desc>
+  <defs
+     id="defs15">
+    <linearGradient
+       id="borderTeal"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0"
+         stop-color="#0b8d8a"
+         id="stop1" />
+      <stop
+         offset="0.36"
+         stop-color="#00756f"
+         id="stop2" />
+      <stop
+         offset="0.74"
+         stop-color="#006d68"
+         id="stop3" />
+      <stop
+         offset="1"
+         stop-color="#005a58"
+         id="stop4" />
+    </linearGradient>
+    <linearGradient
+       id="waveMain"
+       x1="0.06"
+       y1="0"
+       x2="0.95"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0"
+         stop-color="#72c9cf"
+         id="stop5" />
+      <stop
+         offset="0.47"
+         stop-color="#16a6b0"
+         id="stop6" />
+      <stop
+         offset="1"
+         stop-color="#007e86"
+         id="stop7" />
+    </linearGradient>
+    <linearGradient
+       id="waveBack"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0"
+         stop-color="#dff7f8"
+         id="stop8" />
+      <stop
+         offset="1"
+         stop-color="#8dd8dc"
+         id="stop9" />
+    </linearGradient>
+    <linearGradient
+       id="navyText"
+       x1="0"
+       y1="0"
+       x2="1"
+       y2="1"
+       gradientUnits="objectBoundingBox">
+      <stop
+         offset="0"
+         stop-color="#002c4e"
+         id="stop10" />
+      <stop
+         offset="1"
+         stop-color="#001c3d"
+         id="stop11" />
+    </linearGradient>
+    <radialGradient
+       id="greenNode"
+       cx="0.29"
+       cy="0.23"
+       r="0.8">
+      <stop
+         offset="0"
+         stop-color="#17ad96"
+         id="stop12" />
+      <stop
+         offset="1"
+         stop-color="#008475"
+         id="stop13" />
+    </radialGradient>
+    <radialGradient
+       id="orangeNode"
+       cx="0.25"
+       cy="0.2"
+       r="0.9">
+      <stop
+         offset="0"
+         stop-color="#ff783b"
+         id="stop14" />
+      <stop
+         offset="1"
+         stop-color="#fd4d18"
+         id="stop15" />
+    </radialGradient>
+    <clipPath
+       id="insideHex">
+      <path
+         d="M400 47 L715 228 L715 580 L400 758 L82 580 L82 230 Z"
+         id="path15" />
+    </clipPath>
+  </defs>
+  <!-- precise hexagonal hex-sticker silhouette with clean white interior -->
+  <path
+     id="badge-fill"
+     d="M400 30 L730 220 L730 591 L400 780 L69 591 L69 220 Z"
+     fill="#ffffff"
+     stroke="url(#borderTeal)"
+     stroke-width="24"
+     stroke-linejoin="round" />
+  <!-- waves are fully clipped inside the badge -->
+  <g
+     clip-path="url(#insideHex)"
+     id="g16">
+    <path
+       id="pale-wave"
+       d="M80 690 C149 673 197 636 258 635 C332 629 386 681 461 673 C555 661 607 621 719 651 L719 805 L80 805 Z"
+       fill="url(#waveBack)"
+       opacity=".8" />
+    <path
+       id="teal-wave"
+       d="M80 685 C166 667 225 702 309 695 C401 693 448 653 534 646 C610 638 675 663 719 676 L719 814 L80 814 Z"
+       fill="url(#waveMain)" />
+    <path
+       d="M80 699 C153 700 227 729 308 718 C424 705 479 660 584 654 C648 649 689 672 719 682"
+       fill="none"
+       stroke="#087e84"
+       stroke-width="3"
+       opacity="0.23"
+       id="path16" />
+  </g>
+  <!-- branching network line art, carefully redrawn as independent editable vector paths -->
+  <g
+     id="branching-process"
+     fill="none"
+     stroke="#034c6e"
+     stroke-width="8.5"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+    <!-- introduction -> upper spreading network -->
+    <path
+       d="M136 344 C164 314 196 265 228 240 Q243 235 270 238"
+       id="path17" />
+    <path
+       d="M274 238 C300 218 324 192 340 192 H373"
+       id="path18" />
+    <path
+       d="M372 192 C397 192 413 156 439 157 H487"
+       id="path19" />
+    <path
+       d="M372 192 C399 194 418 222 442 222 H487"
+       id="path20" />
+    <path
+       d="M274 238 C299 253 324 278 343 278 H471"
+       id="path21" />
+    <!-- introduction -> two smaller finite branches -->
+    <path
+       d="M133 346 C167 351 197 370 227 370 H261"
+       id="path22" />
+    <path
+       d="M263 369 C287 366 306 337 319 337 H355"
+       id="path23" />
+    <path
+       d="M263 369 C287 374 303 393 320 393 H355"
+       id="path24" />
+    <path
+       d="M134 348 C157 378 182 443 205 448 H236"
+       id="path25" />
+    <path
+       d="M236 448 H318"
+       id="path26" />
+  </g>
+  <!-- main introduction node -->
+  <circle
+     cx="134"
+     cy="344"
+     r="21"
+     fill="#003c61"
+     id="circle26" />
+  <!-- intermediate (green) infected nodes -->
+  <g
+     fill="url(#greenNode)"
+     id="g31">
+    <circle
+       cx="273"
+       cy="237"
+       r="18"
+       id="circle27" />
+    <circle
+       cx="375"
+       cy="191"
+       r="18"
+       id="circle28" />
+    <circle
+       cx="375"
+       cy="276"
+       r="18"
+       id="circle29" />
+    <circle
+       cx="261"
+       cy="368"
+       r="18"
+       id="circle30" />
+    <circle
+       cx="235"
+       cy="448"
+       r="18"
+       id="circle31" />
+  </g>
+  <!-- successful branches (orange) -->
+  <g
+     fill="url(#orangeNode)"
+     id="g34">
+    <circle
+       cx="491"
+       cy="157"
+       r="18"
+       id="circle32" />
+    <circle
+       cx="491"
+       cy="223"
+       r="18"
+       id="circle33" />
+    <circle
+       cx="470"
+       cy="277"
+       r="18"
+       id="circle34" />
+  </g>
+  <!-- tiny orange continuation markers -->
+  <g
+     fill="#fa6029"
+     id="g43">
+    <circle
+       cx="521"
+       cy="157"
+       r="5"
+       id="circle35" />
+    <circle
+       cx="539"
+       cy="157"
+       r="5"
+       id="circle36" />
+    <circle
+       cx="557"
+       cy="157"
+       r="5"
+       id="circle37" />
+    <circle
+       cx="521"
+       cy="223"
+       r="5"
+       id="circle38" />
+    <circle
+       cx="539"
+       cy="223"
+       r="5"
+       id="circle39" />
+    <circle
+       cx="557"
+       cy="223"
+       r="5"
+       id="circle40" />
+    <circle
+       cx="500"
+       cy="277"
+       r="5"
+       id="circle41" />
+    <circle
+       cx="518"
+       cy="277"
+       r="5"
+       id="circle42" />
+    <circle
+       cx="537"
+       cy="277"
+       r="5"
+       id="circle43" />
+  </g>
+  <!-- extinct lineages: hollow blue-outlined circles -->
+  <g
+     fill="#ffffff"
+     stroke="#2b6686"
+     stroke-width="5.5"
+     id="g46">
+    <circle
+       cx="358"
+       cy="337"
+       r="12"
+       id="circle44" />
+    <circle
+       cx="358"
+       cy="393"
+       r="12"
+       id="circle45" />
+    <circle
+       cx="319"
+       cy="448"
+       r="12"
+       id="circle46" />
+  </g>
+  <!-- mathematical mark; separate editable text elements -->
+  <g
+     id="math-mark"
+     fill="url(#navyText)">
+    <path
+       d="m 465.16797,400.46484 -7.09229,39.99024 14.27002,2.30713 L 471.32031,449 h -53.57666 l 1.02539,-6.23779 14.01367,-2.30713 17.1753,-97.58301 -14.27002,-2.22168 1.11084,-6.23779 h 45.71533 q 22.3877,0 33.1543,7.09228 10.7666,7.09229 10.7666,21.78955 0,13.33008 -7.26319,22.2168 -7.17773,8.88672 -20.8496,12.56104 l 17.17529,42.38281 12.56103,2.30713 L 527.0332,449 h -34.17968 l -17.77344,-48.53516 z m 6.32324,-9.39941 q 14.01367,0 21.96045,-6.92139 7.94678,-7.00683 7.94678,-19.48242 0,-11.1084 -5.2124,-15.979 -5.12696,-4.87061 -15.12452,-4.87061 h -5.89599 l -8.37403,47.25342 z"
+       id="text46"
+       style="font-style:italic;font-weight:bold;font-size:175px;font-family:'Liberation Serif', 'Times New Roman', serif"
+       aria-label="R" />
+    <path
+       d="m 586.01758,419.04102 q 0,-12.70899 -6.5918,-12.70899 -3.32226,0 -6.5918,4.00781 -3.21679,4.00782 -5.2207,10.75782 -1.95117,6.75 -1.95117,14.08007 0,6.06446 1.95117,9.38672 1.95117,3.26953 5.00977,3.26953 3.375,0 6.53906,-3.90234 3.16406,-3.90234 5.00976,-10.54687 1.84571,-6.64454 1.84571,-14.34375 z m -14.60742,34.01367 q -8.96485,0 -14.34375,-5.64258 -5.37891,-5.64258 -5.37891,-15.13477 0,-8.54297 3.69141,-15.71484 3.6914,-7.17188 10.2832,-11.28516 6.64453,-4.16601 14.92383,-4.16601 8.96484,0 14.34375,5.64258 5.3789,5.64257 5.3789,15.13476 0,8.54297 -3.6914,15.71485 -3.69141,7.17187 -10.33594,11.33789 -6.5918,4.11328 -14.87109,4.11328 z m 69.5039,-32.00977 q 0,-5.53711 -1.79297,-8.70117 -1.74023,-3.2168 -4.58789,-3.2168 -1.89843,0 -4.42968,2.05664 -2.47852,2.00391 -4.7461,5.27344 l -5.11523,29.00391 q 1.05468,1.00195 3.11133,1.79297 2.05664,0.73828 3.6914,0.73828 3.63867,0 6.85547,-3.79688 3.2168,-3.79687 5.11523,-10.125 1.89844,-6.38086 1.89844,-13.02539 z m -13.23633,32.16797 q -5.74804,0 -11.75976,-0.94922 -5.95899,-0.94922 -10.49414,-2.79492 l 11.9707,-67.76367 -4.85156,-1.21289 0.58008,-3.42774 h 19.24804 l -4.00781,22.67578 q -1.00195,6.16993 -2.21484,10.23047 3.21679,-4.27148 7.01367,-6.53906 3.84961,-2.32031 7.80469,-2.32031 6.32812,0 10.07226,4.74609 3.74414,4.69336 3.74414,12.86719 0,9.28125 -3.63867,17.40234 -3.58594,8.06836 -9.75586,12.60352 -6.11719,4.48242 -13.71094,4.48242 z"
+       id="text47"
+       style="font-style:italic;font-weight:bold;font-size:108px;font-family:'Liberation Serif', 'Times New Roman', serif"
+       aria-label="ob" />
+  </g>
+  <!-- teal divider -->
+  <g
+     fill="none"
+     stroke="#08a6a8"
+     stroke-width="4.2"
+     stroke-linecap="round"
+     id="g48">
+    <path
+       d="M123 502 H385"
+       id="path47" />
+    <path
+       d="M418 502 H680"
+       id="path48" />
+  </g>
+  <!-- main brand wordmark -->
+  <path
+     d="m 154.88242,603 h 19.72656 v -24.02344 h 6.83594 L 194.23789,603 h 21.48438 l -14.84375,-27.14844 c 7.76367,-3.71094 12.40234,-10.79101 12.40234,-20.89844 0,-15.42968 -10.83984,-24.70703 -27.05078,-24.70703 h -31.34766 z m 19.72656,-39.35547 v -17.57812 h 6.9336 c 6.98242,0 11.13281,2.68554 11.13281,8.88671 0,6.25 -4.15039,8.69141 -11.13281,8.69141 z m 70.10508,40.33203 c 17.72461,0 28.17383,-11.32812 28.17383,-28.125 0,-16.74804 -10.44922,-28.125 -28.17383,-28.125 -17.82226,0 -28.27148,11.37696 -28.27148,28.125 0,16.79688 10.44922,28.125 28.27148,28.125 z m 0,-14.64844 c -5.17578,0 -8.25195,-5.02929 -8.25195,-13.57421 0,-8.59375 3.07617,-13.37891 8.25195,-13.37891 5.07813,0 8.1543,4.78516 8.1543,13.37891 0,8.54492 -3.07617,13.57421 -8.1543,13.57421 z m 52.62461,14.35547 c 9.32618,0 14.50196,-5.5664 17.1875,-12.98828 L 314.86797,603 h 18.4082 v -54.58984 h -19.6289 v 30.66406 c 0,5.41992 -3.07617,8.6914 -7.91016,8.6914 -4.93164,0 -7.8125,-3.27148 -7.8125,-8.6914 v -30.66406 h -19.6289 v 34.76562 c 0,11.91406 7.4707,20.50781 19.04296,20.50781 z m 75.23203,-55.27343 h -9.375 v -12.98829 h -19.62891 v 12.98829 h -6.93359 v 14.25781 h 6.93359 v 24.60937 c 0,10.88868 6.25,16.55274 18.50586,16.55274 3.51563,0 7.47071,-0.3418 11.96289,-1.5625 l -2.34375,-14.01367 c -0.73242,0.24414 -3.61328,0.63476 -4.78515,0.63476 -2.58789,0 -3.71094,-1.12305 -3.71094,-3.41797 v -22.80273 h 9.375 z m 40.9547,55.27343 c 11.66992,0 21.48437,-9.08203 21.48437,-27.92968 0,-19.77539 -10.49805,-28.02735 -21.28906,-28.02735 -8.10547,0 -13.23242,4.6875 -15.33203,10.25391 h -0.29297 V 530.24609 H 378.4668 V 603 h 19.4336 v -8.98438 h 0.48828 c 2.24609,5.56641 7.4707,9.66797 15.13672,9.66797 z m -7.22657,-15.03906 c -5.37109,0 -8.6914,-4.98047 -8.6914,-12.89062 0,-8.10547 3.32031,-12.98829 8.6914,-12.98829 5.41993,0 8.4961,4.88282 8.4961,12.98829 0,8.05664 -3.07617,12.89062 -8.4961,12.89062 z M 440.41758,603 h 19.6289 v -28.41797 c 0,-6.25 4.24805,-10.35156 10.0586,-10.35156 2.00195,0 5.27344,0.29297 7.22656,0.97656 v -16.69922 c -1.5625,-0.48828 -3.27148,-0.78125 -4.98047,-0.78125 -5.81055,0 -10.35156,3.41797 -12.30469,11.13281 h -0.58593 v -10.44921 h -19.04297 z m 63.80624,0.97656 c 13.91602,0 23.0957,-6.15234 25.87891,-15.96679 l -17.28516,-2.53907 c -1.17187,3.02735 -4.19922,4.73633 -8.20312,4.73633 -5.41993,0 -9.03321,-3.22266 -9.27735,-9.96094 h 35.54688 v -4.49218 c 0,-17.38282 -10.64453,-28.02735 -27.14844,-28.02735 -16.89453,0 -27.63672,11.23047 -27.63672,28.125 0,17.67578 10.5957,28.125 28.125,28.125 z m -8.74023,-34.47265 c 0.58593,-5.17579 3.46679,-8.00782 8.44726,-8.00782 4.98047,0 7.86133,2.83203 8.44727,8.00782 z m 56.82382,34.375 c 7.08008,0 12.40234,-2.44141 15.72266,-8.59375 h 0.39062 V 603 h 18.35938 v -37.40234 c 0,-10.0586 -9.96094,-17.8711 -25.48829,-17.8711 -15.33203,0 -23.68164,7.47071 -25.19531,16.60156 l 17.67578,1.75782 c 0.63477,-3.32032 3.51563,-4.88282 7.22657,-4.88282 3.75976,0 6.15234,1.61133 6.15234,4.39454 v 0.19531 c 0,3.17383 -3.4668,4.15039 -12.59766,4.78515 -11.27929,0.83008 -20.01953,5.41993 -20.01953,17.38282 0,10.83984 7.27539,15.91797 17.77344,15.91797 z m 6.34766,-12.40235 c -3.32032,0 -5.66407,-1.61133 -5.66407,-4.6875 0,-2.7832 1.95313,-4.93164 6.54297,-5.66406 3.07617,-0.48828 5.71289,-1.12305 7.8125,-1.95313 v 4.49219 c 0,4.98047 -4.24805,7.8125 -8.6914,7.8125 z M 594.14103,603 h 19.6289 v -15.52734 l 2.92969,-3.71094 L 627.83243,603 h 22.36328 l -19.04296,-30.66406 18.55468,-23.92578 h -22.07031 l -13.18359,18.35937 h -0.6836 v -36.52344 h -19.6289 z"
+     id="wordmark"
+     style="font-weight:900;font-size:100px;font-family:Inter, 'DejaVu Sans', sans-serif;letter-spacing:-2.6;text-anchor:middle;fill:url(#navyText)"
+     aria-label="Routbreak" />
+  <!-- redraw strong border last for consistent edge -->
+  <path
+     id="badge-outline"
+     d="M400 30 L730 220 L730 591 L400 780 L69 591 L69 220 Z"
+     fill="none"
+     stroke="url(#borderTeal)"
+     stroke-width="23"
+     stroke-linejoin="round" />
+</svg>
