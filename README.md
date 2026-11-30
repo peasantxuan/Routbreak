@@ -51,7 +51,10 @@ R <- matrix(
 community <- c("North", "Central", "Coast")
 dimnames(R) <- list(destination = community, source = community)
 
-rob_table(R)
+risk <- rob_table(R)
+risk
+plot(risk, type = "probability")
+plot(risk, type = "ratios")
 ```
 
 The returned table contains community-specific outbreak probabilities,
@@ -62,12 +65,16 @@ and the common reference reproduction ratio (`R_ref`).
 
 | Task | Functions |
 |---|---|
-| Summarize epidemic risk | `rob_table()` |
+| Summarize and plot epidemic risk | `rob_table()`, `plot()` |
 | Calculate individual quantities | `outbreak_prob()`, `r_ob()`, `r_ref()`, `r_local()`, `r_total()` |
 | Import and inspect matrices | `as_rmatrix()`, `is_irreducible()`, `matrix_diagnostics()` |
-| Scale or construct matrices | `scale_to_rref()`, `colocation_to_r()` |
+| Scale or construct matrices | `scale_to_rref()`, `scale_coupling()`, `colocation_to_r()` |
 | Estimate a matrix | `infer_R()`, `infer_R_sufficient()` |
-| Propagate posterior uncertainty | `estimate_rob()` |
+| Propagate and plot posterior uncertainty | `estimate_rob()`, `plot()` |
+
+`scale_coupling(R, factor = 0.5)` halves only the between-community entries;
+within-community transmission stays fixed and `R_ref` can change. This is a
+matrix scenario, not a calibrated travel restriction.
 
 For independent-edge negative-binomial offspring, supply `offspring = "nb"`
 and the overdispersion parameter `omega`:

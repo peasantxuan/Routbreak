@@ -1,3 +1,13 @@
+# Routbreak 0.4.0
+
+- Added base R `plot()` methods for `rob_table()` summaries and
+  `estimate_rob()` posterior credible intervals.
+- Added `scale_coupling()` to reduce intercommunity matrix entries while
+  preserving the diagonal and allowing `R_ref` to change naturally.
+- Reworked the inference tutorial around transmission-pair preparation,
+  posterior interpretation, sample-size comparison, structural zeros, and
+  sensitivity to explicit proper Gamma priors.
+
 # Routbreak 0.3.0
 
 - Added `rob_table()` for a single aligned community-level summary and

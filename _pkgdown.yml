@@ -73,10 +73,12 @@ reference:
   - r_local
   - r_total
   - rob_table
+  - plot.routbreak_table
 - title: Matrix utilities
   desc: Prepare, scale, and diagnose reproduction matrices.
   contents:
   - scale_to_rref
+  - scale_coupling
   - colocation_to_r
   - as_rmatrix
   - is_irreducible
@@ -87,6 +89,7 @@ reference:
   - infer_R
   - infer_R_sufficient
   - estimate_rob
+  - plot.routbreak_rob_estimate
 
 footer:
   structure:

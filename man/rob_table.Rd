@@ -20,9 +20,10 @@ negative-binomial model, \code{size = 1 / omega} and
 the Poisson model. Heterogeneous dispersion matrices are unsupported.}
 }
 \value{
-A data frame with one row per source community and columns
+An object of class \code{routbreak_table} that inherits from
+\code{data.frame}, with one row per source community and columns
 \code{community}, \code{outbreak_probability}, \code{R_ob}, \code{R_local}, \code{R_total}, and
-\code{R_ref}.
+\code{R_ref}. It can be plotted with \code{\link[=plot.routbreak_table]{plot.routbreak_table()}}.
 }
 \description{
 Calculates outbreak probabilities once and reuses the validated result to

@@ -431,9 +431,10 @@ r_ob <- function(R, p = NULL, offspring = "poisson", omega = 0) {
 #' destinations and columns are sources.
 #'
 #' @inheritParams outbreak_prob
-#' @return A data frame with one row per source community and columns
+#' @return An object of class `routbreak_table` that inherits from
+#'   `data.frame`, with one row per source community and columns
 #'   `community`, `outbreak_probability`, `R_ob`, `R_local`, `R_total`, and
-#'   `R_ref`.
+#'   `R_ref`. It can be plotted with [plot.routbreak_table()].
 #' @examples
 #' R <- matrix(c(1.2, 0.2, 0.3, 0.8), 2, byrow = TRUE,
 #'             dimnames = list(c("A", "B"), c("A", "B")))
@@ -444,7 +445,7 @@ rob_table <- function(R, offspring = "poisson", omega = 0) {
   model <- .validate_offspring(offspring, omega)
   p <- outbreak_prob(R, offspring = offspring, omega = omega)
   rob <- .r_ob_from_validated_p(R, p, model)
-  data.frame(
+  ans <- data.frame(
     community = .community_names(R),
     outbreak_probability = as.numeric(p),
     R_ob = as.numeric(rob),
@@ -453,6 +454,8 @@ rob_table <- function(R, offspring = "poisson", omega = 0) {
     R_ref = rep(r_ref(R), nrow(R)),
     stringsAsFactors = FALSE
   )
+  class(ans) <- c("routbreak_table", "data.frame")
+  ans
 }
 
 #' Convert directed long-format data to a reproduction matrix
@@ -689,6 +692,41 @@ scale_to_rref <- function(R, target) {
     return(R)
   }
   R * (target / rho)
+}
+
+#' Scale transmission between communities
+#'
+#' Multiplies every off-diagonal entry of a destination-row/source-column
+#' reproduction matrix by `factor`, leaving within-community transmission
+#' (`diag(R)`) exactly unchanged. This changes intercommunity transmission
+#' links, which may represent mechanisms beyond physical travel. The
+#' reference reproduction ratio is allowed to change; no normalization is
+#' applied. At `factor = 0`, the communities become independent. Other
+#' transformed matrices can become reducible; [r_ob()] continues to enforce
+#' its supported structural regimes.
+#'
+#' @inheritParams outbreak_prob
+#' @param factor A finite numeric scalar in `[0, 1]`. Zero removes all
+#'   intercommunity transmission; one returns the original matrix.
+#' @return A numeric reproduction matrix with the input dimensions and
+#'   community identifiers.
+#' @examples
+#' R <- matrix(c(1.2, 0.1, 0.3, 0.8), 2, byrow = TRUE,
+#'             dimnames = list(c("A", "B"), c("A", "B")))
+#' reduced <- scale_coupling(R, factor = 0.5)
+#' r_ref(reduced)
+#' @seealso [scale_to_rref()]
+#' @export
+scale_coupling <- function(R, factor) {
+  .validate_R(R)
+  .validate_positive_scalar(factor, "factor", allow_zero = TRUE)
+  if (factor > 1) {
+    stop("`factor` must be between zero and one inclusive.", call. = FALSE)
+  }
+  result <- R
+  off_diagonal <- row(R) != col(R)
+  result[off_diagonal] <- factor * R[off_diagonal]
+  result
 }
 
 #' Construct a reproduction matrix from colocation data
