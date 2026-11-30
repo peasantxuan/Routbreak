@@ -16,6 +16,8 @@ Introduction-specific early-epidemic risk.
   : Total reproduction ratios
 - [`rob_table()`](https://peasantxuan.github.io/Routbreak/reference/rob_table.md)
   : Summarize outbreak risk by community
+- [`plot(`*`<routbreak_table>`*`)`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_table.md)
+  : Plot a community outbreak-risk table
 
 ## Matrix utilities
 
@@ -23,6 +25,8 @@ Prepare, scale, and diagnose reproduction matrices.
 
 - [`scale_to_rref()`](https://peasantxuan.github.io/Routbreak/reference/scale_to_rref.md)
   : Scale a reproduction matrix to a target reference ratio
+- [`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md)
+  : Scale transmission between communities
 - [`colocation_to_r()`](https://peasantxuan.github.io/Routbreak/reference/colocation_to_r.md)
   : Construct a reproduction matrix from colocation data
 - [`as_rmatrix()`](https://peasantxuan.github.io/Routbreak/reference/as_rmatrix.md)
@@ -43,3 +47,5 @@ Estimate reproduction matrices and propagate posterior uncertainty.
   : Infer a reproduction matrix from sufficient statistics
 - [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md)
   : Propagate reproduction-matrix uncertainty to outbreak risk
+- [`plot(`*`<routbreak_rob_estimate>`*`)`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_rob_estimate.md)
+  : Plot posterior outbreak-risk estimates

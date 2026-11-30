@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -113,7 +113,10 @@
 <span><span class="va">community</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"North"</span>, <span class="st">"Central"</span>, <span class="st">"Coast"</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/dimnames.html" class="external-link">dimnames</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span>destination <span class="op">=</span> <span class="va">community</span>, source <span class="op">=</span> <span class="va">community</span><span class="op">)</span></span>
 <span></span>
-<span><span class="fu"><a href="reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span></code></pre></div>
+<span><span class="va">risk</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span>
+<span><span class="va">risk</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"probability"</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"ratios"</span><span class="op">)</span></span></code></pre></div>
 <p>The returned table contains community-specific outbreak probabilities, outbreak reproduction ratios (<code>R_ob</code>), local and total reproduction ratios, and the common reference reproduction ratio (<code>R_ref</code>).</p>
 </div>
 <div class="section level2">
@@ -130,8 +133,10 @@
 </tr></thead>
 <tbody>
 <tr>
-<td>Summarize epidemic risk</td>
-<td><code><a href="reference/rob_table.html">rob_table()</a></code></td>
+<td>Summarize and plot epidemic risk</td>
+<td>
+<code><a href="reference/rob_table.html">rob_table()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
+</td>
 </tr>
 <tr>
 <td>Calculate individual quantities</td>
@@ -148,7 +153,7 @@
 <tr>
 <td>Scale or construct matrices</td>
 <td>
-<code><a href="reference/scale_to_rref.html">scale_to_rref()</a></code>, <code><a href="reference/colocation_to_r.html">colocation_to_r()</a></code>
+<code><a href="reference/scale_to_rref.html">scale_to_rref()</a></code>, <code><a href="reference/scale_coupling.html">scale_coupling()</a></code>, <code><a href="reference/colocation_to_r.html">colocation_to_r()</a></code>
 </td>
 </tr>
 <tr>
@@ -158,11 +163,14 @@
 </td>
 </tr>
 <tr>
-<td>Propagate posterior uncertainty</td>
-<td><code><a href="reference/estimate_rob.html">estimate_rob()</a></code></td>
+<td>Propagate and plot posterior uncertainty</td>
+<td>
+<code><a href="reference/estimate_rob.html">estimate_rob()</a></code>, <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code>
+</td>
 </tr>
 </tbody>
 </table>
+<p><code>scale_coupling(R, factor = 0.5)</code> halves only the between-community entries; within-community transmission stays fixed and <code>R_ref</code> can change. This is a matrix scenario, not a calibrated travel restriction.</p>
 <p>For independent-edge negative-binomial offspring, supply <code>offspring = "nb"</code> and the overdispersion parameter <code>omega</code>:</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R</span>, offspring <span class="op">=</span> <span class="st">"nb"</span>, omega <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div>

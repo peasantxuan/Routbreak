@@ -82,34 +82,7 @@ different questions.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-  x <- seq_len(nrow(risk))
-  probabilities <- risk$outbreak_probability
-  probability_upper <- min(
-    1, max(0.10, ceiling(max(probabilities) * 1.2 / 0.05) * 0.05)
-  )
-  probability_ticks <- pretty(c(0, probability_upper), n = 6)
-  probability_ticks <- probability_ticks[
-    probability_ticks >= 0 & probability_ticks <= probability_upper
-  ]
-  par(mar = c(4.2, 4.2, 1.2, 0.8))
-  plot(
-    x, probabilities,
-    type = "p", pch = 16, cex = 1.35, col = "#0072B2", xaxt = "n",
-    ylim = c(0, probability_upper), yaxt = "n", xlab = "Introduction community",
-    ylab = "Outbreak probability"
-  )
-  axis(1, at = x, labels = risk$community)
-  axis(2, at = probability_ticks, las = 1)
-  text(
-    x, probabilities,
-    labels = sprintf("%.3f", probabilities),
-    pos = ifelse(probabilities > 0.88 * probability_upper, 1, 3),
-    cex = 0.82, col = "#0072B2"
-  )
-})
+plot(risk, type = "probability")
 ```
 
 ![Outbreak probability for an introduction into each community in the
@@ -121,26 +94,7 @@ hypothetical example.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-  par(mar = c(4.2, 4.2, 3.2, 0.8))
-  x <- seq_len(nrow(risk))
-  ratio_range <- range(unlist(risk[c("R_ob", "R_local", "R_total", "R_ref")]))
-  ratio_padding <- max(0.08 * diff(ratio_range), 0.02)
-  ratio_limits <- ratio_range + c(-ratio_padding, ratio_padding)
-  matplot(x, risk[c("R_ob", "R_local", "R_total")], type = "o", xaxt = "n", xlim = c(0.8, 3.2),
-          pch = c(16, 17, 15), lty = c(1, 2, 3), lwd = 2,
-          col = c("#0072B2", "#D55E00", "#6A51A3"),
-          ylim = ratio_limits,
-          xlab = "Introduction community", ylab = "Reproduction ratio")
-  abline(h = unique(risk$R_ref), col = "#009E73", lty = 4, lwd = 2)
-  axis(1, at = x, labels = risk$community)
-  legend("top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
-         legend = c(expression(R[ob]), expression(R[local]), expression(R[total]), expression(R[ref])),
-         col = c("#0072B2", "#D55E00", "#6A51A3", "#009E73"),
-         lty = c(1, 2, 3, 4), pch = c(16, 17, 15, NA), lwd = 2, bty = "n")
-})
+plot(risk, type = "ratios")
 ```
 
 ![Outbreak, local, total, and system-level reproduction ratios for the
@@ -264,6 +218,33 @@ Below threshold, an irreducible primitive Poisson matrix has zero
 outbreak probability and the published continuation sets every `R_ob` to
 `R_ref`. Above threshold, introduction locations can separate because
 their routes into the surviving process differ.
+
+## Further exploration: reduce intercommunity links
+
+[`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md)
+changes only transmission between communities. It leaves
+within-community entries unchanged and lets the system-level `R_ref`
+change naturally. The factor describes a matrix scenario, not a
+calibrated travel restriction: cross-community transmission can occur
+through several mechanisms.
+
+``` r
+
+R_reduced <- scale_coupling(R, factor = 0.5)
+after <- rob_table(R_reduced)
+data.frame(
+  community = risk$community,
+  original_probability = risk$outbreak_probability,
+  reduced_coupling_probability = after$outbreak_probability
+)
+#>   community original_probability reduced_coupling_probability
+#> 1     North            0.2357848                   0.13626749
+#> 2   Central            0.1745784                   0.08340388
+#> 3     Coast            0.1492449                   0.10316429
+c(original_R_ref = r_ref(R), reduced_R_ref = r_ref(R_reduced))
+#> original_R_ref  reduced_R_ref 
+#>       1.105774       1.058515
+```
 
 ## Import a long-format matrix
 

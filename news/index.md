@@ -1,5 +1,21 @@
 # Changelog
 
+## Routbreak 0.4.0
+
+- Added base R [`plot()`](https://rdrr.io/r/graphics/plot.default.html)
+  methods for
+  [`rob_table()`](https://peasantxuan.github.io/Routbreak/reference/rob_table.md)
+  summaries and
+  [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md)
+  posterior credible intervals.
+- Added
+  [`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md)
+  to reduce intercommunity matrix entries while preserving the diagonal
+  and allowing `R_ref` to change naturally.
+- Reworked the inference tutorial around transmission-pair preparation,
+  posterior interpretation, sample-size comparison, structural zeros,
+  and sensitivity to explicit proper Gamma priors.
+
 ## Routbreak 0.3.0
 
 - Added

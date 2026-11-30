@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -162,34 +162,7 @@ whereas <code>R_ob</code> characterizes survival-conditioned
 reproduction following an introduction into a particular community. The
 two quantities answer different questions.</p>
 <div class="sourceCode" id="cb3"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/eval.html" class="external-link">local</a></span><span class="op">(</span><span class="op">{</span></span>
-<span>  <span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>no.readonly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">old_par</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">risk</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">probabilities</span> <span class="op">&lt;-</span> <span class="va">risk</span><span class="op">$</span><span class="va">outbreak_probability</span></span>
-<span>  <span class="va">probability_upper</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span></span>
-<span>    <span class="fl">1</span>, <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fl">0.10</span>, <span class="fu"><a href="https://rdrr.io/r/base/Round.html" class="external-link">ceiling</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">probabilities</span><span class="op">)</span> <span class="op">*</span> <span class="fl">1.2</span> <span class="op">/</span> <span class="fl">0.05</span><span class="op">)</span> <span class="op">*</span> <span class="fl">0.05</span><span class="op">)</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="va">probability_ticks</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/pretty.html" class="external-link">pretty</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">probability_upper</span><span class="op">)</span>, n <span class="op">=</span> <span class="fl">6</span><span class="op">)</span></span>
-<span>  <span class="va">probability_ticks</span> <span class="op">&lt;-</span> <span class="va">probability_ticks</span><span class="op">[</span></span>
-<span>    <span class="va">probability_ticks</span> <span class="op">&gt;=</span> <span class="fl">0</span> <span class="op">&amp;</span> <span class="va">probability_ticks</span> <span class="op">&lt;=</span> <span class="va">probability_upper</span></span>
-<span>  <span class="op">]</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.2</span>, <span class="fl">4.2</span>, <span class="fl">1.2</span>, <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span></span>
-<span>    <span class="va">x</span>, <span class="va">probabilities</span>,</span>
-<span>    type <span class="op">=</span> <span class="st">"p"</span>, pch <span class="op">=</span> <span class="fl">16</span>, cex <span class="op">=</span> <span class="fl">1.35</span>, col <span class="op">=</span> <span class="st">"#0072B2"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>,</span>
-<span>    ylim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="va">probability_upper</span><span class="op">)</span>, yaxt <span class="op">=</span> <span class="st">"n"</span>, xlab <span class="op">=</span> <span class="st">"Introduction community"</span>,</span>
-<span>    ylab <span class="op">=</span> <span class="st">"Outbreak probability"</span></span>
-<span>  <span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">1</span>, at <span class="op">=</span> <span class="va">x</span>, labels <span class="op">=</span> <span class="va">risk</span><span class="op">$</span><span class="va">community</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">2</span>, at <span class="op">=</span> <span class="va">probability_ticks</span>, las <span class="op">=</span> <span class="fl">1</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/text.html" class="external-link">text</a></span><span class="op">(</span></span>
-<span>    <span class="va">x</span>, <span class="va">probabilities</span>,</span>
-<span>    labels <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"%.3f"</span>, <span class="va">probabilities</span><span class="op">)</span>,</span>
-<span>    pos <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/ifelse.html" class="external-link">ifelse</a></span><span class="op">(</span><span class="va">probabilities</span> <span class="op">&gt;</span> <span class="fl">0.88</span> <span class="op">*</span> <span class="va">probability_upper</span>, <span class="fl">1</span>, <span class="fl">3</span><span class="op">)</span>,</span>
-<span>    cex <span class="op">=</span> <span class="fl">0.82</span>, col <span class="op">=</span> <span class="st">"#0072B2"</span></span>
-<span>  <span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"probability"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <img src="getting-started_files/figure-html/first-probability-plot-1.png" class="r-plt" alt="Outbreak probability for an introduction into each community in the hypothetical example." width="70%"><p class="caption">
 Outbreak probability for an introduction into each community in the
@@ -197,26 +170,7 @@ hypothetical example.
 </p>
 </div>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/eval.html" class="external-link">local</a></span><span class="op">(</span><span class="op">{</span></span>
-<span>  <span class="va">old_par</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>no.readonly <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/on.exit.html" class="external-link">on.exit</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span><span class="va">old_par</span><span class="op">)</span>, add <span class="op">=</span> <span class="cn">TRUE</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/par.html" class="external-link">par</a></span><span class="op">(</span>mar <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">4.2</span>, <span class="fl">4.2</span>, <span class="fl">3.2</span>, <span class="fl">0.8</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">x</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">risk</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">ratio_range</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/range.html" class="external-link">range</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/unlist.html" class="external-link">unlist</a></span><span class="op">(</span><span class="va">risk</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"R_ob"</span>, <span class="st">"R_local"</span>, <span class="st">"R_total"</span>, <span class="st">"R_ref"</span><span class="op">)</span><span class="op">]</span><span class="op">)</span><span class="op">)</span></span>
-<span>  <span class="va">ratio_padding</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="fl">0.08</span> <span class="op">*</span> <span class="fu"><a href="https://rdrr.io/r/base/diff.html" class="external-link">diff</a></span><span class="op">(</span><span class="va">ratio_range</span><span class="op">)</span>, <span class="fl">0.02</span><span class="op">)</span></span>
-<span>  <span class="va">ratio_limits</span> <span class="op">&lt;-</span> <span class="va">ratio_range</span> <span class="op">+</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="op">-</span><span class="va">ratio_padding</span>, <span class="va">ratio_padding</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/matplot.html" class="external-link">matplot</a></span><span class="op">(</span><span class="va">x</span>, <span class="va">risk</span><span class="op">[</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"R_ob"</span>, <span class="st">"R_local"</span>, <span class="st">"R_total"</span><span class="op">)</span><span class="op">]</span>, type <span class="op">=</span> <span class="st">"o"</span>, xaxt <span class="op">=</span> <span class="st">"n"</span>, xlim <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">3.2</span><span class="op">)</span>,</span>
-<span>          pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">16</span>, <span class="fl">17</span>, <span class="fl">15</span><span class="op">)</span>, lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span>,</span>
-<span>          col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#6A51A3"</span><span class="op">)</span>,</span>
-<span>          ylim <span class="op">=</span> <span class="va">ratio_limits</span>,</span>
-<span>          xlab <span class="op">=</span> <span class="st">"Introduction community"</span>, ylab <span class="op">=</span> <span class="st">"Reproduction ratio"</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/abline.html" class="external-link">abline</a></span><span class="op">(</span>h <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/unique.html" class="external-link">unique</a></span><span class="op">(</span><span class="va">risk</span><span class="op">$</span><span class="va">R_ref</span><span class="op">)</span>, col <span class="op">=</span> <span class="st">"#009E73"</span>, lty <span class="op">=</span> <span class="fl">4</span>, lwd <span class="op">=</span> <span class="fl">2</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/axis.html" class="external-link">axis</a></span><span class="op">(</span><span class="fl">1</span>, at <span class="op">=</span> <span class="va">x</span>, labels <span class="op">=</span> <span class="va">risk</span><span class="op">$</span><span class="va">community</span><span class="op">)</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/graphics/legend.html" class="external-link">legend</a></span><span class="op">(</span><span class="st">"top"</span>, inset <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0</span>, <span class="op">-</span><span class="fl">0.28</span><span class="op">)</span>, xpd <span class="op">=</span> <span class="cn">NA</span>, horiz <span class="op">=</span> <span class="cn">TRUE</span>,</span>
-<span>         legend <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">R</span><span class="op">[</span><span class="va">ob</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">R</span><span class="op">[</span><span class="va">local</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">R</span><span class="op">[</span><span class="va">total</span><span class="op">]</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/expression.html" class="external-link">expression</a></span><span class="op">(</span><span class="va">R</span><span class="op">[</span><span class="va">ref</span><span class="op">]</span><span class="op">)</span><span class="op">)</span>,</span>
-<span>         col <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"#0072B2"</span>, <span class="st">"#D55E00"</span>, <span class="st">"#6A51A3"</span>, <span class="st">"#009E73"</span><span class="op">)</span>,</span>
-<span>         lty <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">1</span>, <span class="fl">2</span>, <span class="fl">3</span>, <span class="fl">4</span><span class="op">)</span>, pch <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">16</span>, <span class="fl">17</span>, <span class="fl">15</span>, <span class="cn">NA</span><span class="op">)</span>, lwd <span class="op">=</span> <span class="fl">2</span>, bty <span class="op">=</span> <span class="st">"n"</span><span class="op">)</span></span>
-<span><span class="op">}</span><span class="op">)</span></span></code></pre></div>
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot</a></span><span class="op">(</span><span class="va">risk</span>, type <span class="op">=</span> <span class="st">"ratios"</span><span class="op">)</span></span></code></pre></div>
 <div class="figure" style="text-align: center">
 <img src="getting-started_files/figure-html/first-ratio-plot-1.png" class="r-plt" alt="Outbreak, local, total, and system-level reproduction ratios for the weakly coupled cities." width="75%"><p class="caption">
 Outbreak, local, total, and system-level reproduction ratios for the
@@ -337,11 +291,35 @@ locations can separate because their routes into the surviving process
 differ.</p>
 </div>
 <div class="section level2">
+<h2 id="further-exploration-reduce-intercommunity-links">Further exploration: reduce intercommunity links<a class="anchor" aria-label="anchor" href="#further-exploration-reduce-intercommunity-links"></a>
+</h2>
+<p><code><a href="../reference/scale_coupling.html">scale_coupling()</a></code> changes only transmission between
+communities. It leaves within-community entries unchanged and lets the
+system-level <code>R_ref</code> change naturally. The factor describes a
+matrix scenario, not a calibrated travel restriction: cross-community
+transmission can occur through several mechanisms.</p>
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="va">R_reduced</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_coupling.html">scale_coupling</a></span><span class="op">(</span><span class="va">R</span>, factor <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
+<span><span class="va">after</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R_reduced</span><span class="op">)</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
+<span>  community <span class="op">=</span> <span class="va">risk</span><span class="op">$</span><span class="va">community</span>,</span>
+<span>  original_probability <span class="op">=</span> <span class="va">risk</span><span class="op">$</span><span class="va">outbreak_probability</span>,</span>
+<span>  reduced_coupling_probability <span class="op">=</span> <span class="va">after</span><span class="op">$</span><span class="va">outbreak_probability</span></span>
+<span><span class="op">)</span></span>
+<span><span class="co">#&gt;   community original_probability reduced_coupling_probability</span></span>
+<span><span class="co">#&gt; 1     North            0.2357848                   0.13626749</span></span>
+<span><span class="co">#&gt; 2   Central            0.1745784                   0.08340388</span></span>
+<span><span class="co">#&gt; 3     Coast            0.1492449                   0.10316429</span></span>
+<span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>original_R_ref <span class="op">=</span> <span class="fu"><a href="../reference/r_ref.html">r_ref</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span>, reduced_R_ref <span class="op">=</span> <span class="fu"><a href="../reference/r_ref.html">r_ref</a></span><span class="op">(</span><span class="va">R_reduced</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; original_R_ref  reduced_R_ref </span></span>
+<span><span class="co">#&gt;       1.105774       1.058515</span></span></code></pre></div>
+</div>
+<div class="section level2">
 <h2 id="import-a-long-format-matrix">Import a long-format matrix<a class="anchor" aria-label="anchor" href="#import-a-long-format-matrix"></a>
 </h2>
 <p><code><a href="../reference/as_rmatrix.html">as_rmatrix()</a></code> makes orientation explicit when
 reproduction means are stored as directed edges.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">edges</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span><span class="op">)</span>,</span>
 <span>  destination <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>,</span>
@@ -368,7 +346,7 @@ zero.</p>
 <div class="section level2">
 <h2 id="check-matrix-structure">Check matrix structure<a class="anchor" aria-label="anchor" href="#check-matrix-structure"></a>
 </h2>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_irreducible.html">is_irreducible</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p><code>TRUE</code> means every city is reachable from every other

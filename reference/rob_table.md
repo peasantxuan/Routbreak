@@ -32,8 +32,11 @@ rob_table(R, offspring = "poisson", omega = 0)
 
 ## Value
 
-A data frame with one row per source community and columns `community`,
-`outbreak_probability`, `R_ob`, `R_local`, `R_total`, and `R_ref`.
+An object of class `routbreak_table` that inherits from `data.frame`,
+with one row per source community and columns `community`,
+`outbreak_probability`, `R_ob`, `R_local`, `R_total`, and `R_ref`. It
+can be plotted with
+[`plot.routbreak_table()`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_table.md).
 
 ## Examples
 

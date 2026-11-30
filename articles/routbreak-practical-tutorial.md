@@ -133,25 +133,7 @@ future paths reached by those exported infections.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-  par(mar = c(4.2, 4.2, 1.2, 0.8))
-  x <- seq_len(nrow(risk))
-  plot(
-    x, risk$outbreak_probability,
-    type = "p", pch = 16, cex = 1.35, col = "#0072B2", xaxt = "n",
-    ylim = c(0, 0.30), yaxt = "n", xlab = "Introduction community",
-    ylab = "Outbreak probability"
-  )
-  axis(1, at = x, labels = risk$community)
-  axis(2, at = seq(0, 0.30, by = 0.05), las = 1)
-  text(
-    x, risk$outbreak_probability,
-    labels = sprintf("%.3f", risk$outbreak_probability),
-    pos = 3, cex = 0.82, col = "#0072B2"
-  )
-})
+plot(risk, type = "probability")
 ```
 
 ![Outbreak probability for an introduction into each community in the
@@ -173,28 +155,7 @@ quantities with the common system-level reference value.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-
-  par(mar = c(4.2, 4.2, 3.2, 0.8))
-  x <- seq_along(community)
-  matplot(
-    x, cbind(risk$R_ob, risk$R_local, risk$R_total), type = "o",
-    pch = c(16, 17, 15), lty = c(1, 2, 3), lwd = 2,
-    col = c("#0072B2", "#D55E00", "#6A51A3"), xaxt = "n", xlim = c(0.8, 3.2),
-    ylim = c(0.9, 1.25),
-    xlab = "Introduction community", ylab = "Reproduction ratio"
-  )
-  abline(h = unique(risk$R_ref), lwd = 2, lty = 4, col = "#009E73")
-  axis(1, at = x, labels = risk$community)
-  legend(
-    "top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
-    legend = c(expression(R[ob]), expression(R[local]), expression(R[total]), expression(R[ref])),
-    col = c("#0072B2", "#D55E00", "#6A51A3", "#009E73"), lty = c(1, 2, 3, 4),
-    pch = c(16, 17, 15, NA), lwd = 2, bty = "n"
-  )
-})
+plot(risk, type = "ratios")
 ```
 
 ![Outbreak, local, total, and reference reproduction ratios for the
@@ -387,22 +348,7 @@ rank correlation with the age-specific metrics.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-  par(mar = c(4.8, 4.2, 1.2, 0.8))
-  x_age <- seq_len(nrow(result_italy))
-  plot(
-    x_age, result_italy$outbreak_probability,
-    type = "o", pch = 16, lwd = 2, col = "#0072B2", xaxt = "n",
-    ylim = c(0, 1), xlab = "Source age group at introduction",
-    ylab = "Outbreak probability"
-  )
-  axis(
-    1, at = x_age, labels = result_italy$community,
-    las = 2, cex.axis = 0.72
-  )
-})
+plot(result_italy, type = "probability", xlab = "Introduction age group")
 ```
 
 ![Illustrative outbreak probability by introduction age group after
@@ -424,28 +370,7 @@ measured age-specific risks for a particular epidemic.
 
 ``` r
 
-local({
-  old_par <- par(no.readonly = TRUE)
-  on.exit(par(old_par), add = TRUE)
-
-  par(mar = c(4.8, 4.2, 3.2, 0.8))
-  x_age <- seq_len(nrow(result_italy))
-  matplot(
-    x_age, result_italy[c("R_ob", "R_total", "R_local")], type = "o",
-    pch = c(16, 15, 17), lty = c(1, 2, 3), lwd = 2,
-    col = c("#0072B2", "#6A51A3", "#D55E00"), xaxt = "n",
-    ylim = range(result_italy[c("R_ob", "R_total", "R_local", "R_ref")]),
-    xlab = "Source age group at introduction", ylab = "Reproduction ratio"
-  )
-  abline(h = unique(result_italy$R_ref), lwd = 2, lty = 4, col = "#009E73")
-  axis(1, at = x_age, labels = result_italy$community, las = 2, cex.axis = 0.72)
-  legend(
-    "top", inset = c(0, -0.25), xpd = NA, horiz = TRUE,
-    legend = c(expression(R[ob]), expression(R[total]), expression(R[local]), expression(R[ref])),
-    col = c("#0072B2", "#6A51A3", "#D55E00", "#009E73"),
-    lty = c(1, 2, 3, 4), pch = c(16, 15, 17, NA), lwd = 2, bty = "n"
-  )
-})
+plot(result_italy, type = "ratios", xlab = "Introduction age group")
 ```
 
 ![Age-specific outbreak, total, and local reproduction ratios for the
@@ -478,7 +403,7 @@ age-specific risks for a pathogen or time period.
 Package versions used to generate this example:
 
     #>      package version
-    #> 1  Routbreak   0.3.0
+    #> 1  Routbreak   0.4.0
     #> 2 socialmixr   0.7.0
 
 ## Use your own matrix

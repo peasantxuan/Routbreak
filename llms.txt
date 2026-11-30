@@ -60,7 +60,10 @@ R <- matrix(
 community <- c("North", "Central", "Coast")
 dimnames(R) <- list(destination = community, source = community)
 
-rob_table(R)
+risk <- rob_table(R)
+risk
+plot(risk, type = "probability")
+plot(risk, type = "ratios")
 ```
 
 The returned table contains community-specific outbreak probabilities,
@@ -71,12 +74,16 @@ ratios, and the common reference reproduction ratio (`R_ref`).
 
 | Task | Functions |
 |----|----|
-| Summarize epidemic risk | [`rob_table()`](https://peasantxuan.github.io/Routbreak/reference/rob_table.md) |
+| Summarize and plot epidemic risk | [`rob_table()`](https://peasantxuan.github.io/Routbreak/reference/rob_table.md), [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
 | Calculate individual quantities | [`outbreak_prob()`](https://peasantxuan.github.io/Routbreak/reference/outbreak_prob.md), [`r_ob()`](https://peasantxuan.github.io/Routbreak/reference/r_ob.md), [`r_ref()`](https://peasantxuan.github.io/Routbreak/reference/r_ref.md), [`r_local()`](https://peasantxuan.github.io/Routbreak/reference/r_local.md), [`r_total()`](https://peasantxuan.github.io/Routbreak/reference/r_total.md) |
 | Import and inspect matrices | [`as_rmatrix()`](https://peasantxuan.github.io/Routbreak/reference/as_rmatrix.md), [`is_irreducible()`](https://peasantxuan.github.io/Routbreak/reference/is_irreducible.md), [`matrix_diagnostics()`](https://peasantxuan.github.io/Routbreak/reference/matrix_diagnostics.md) |
-| Scale or construct matrices | [`scale_to_rref()`](https://peasantxuan.github.io/Routbreak/reference/scale_to_rref.md), [`colocation_to_r()`](https://peasantxuan.github.io/Routbreak/reference/colocation_to_r.md) |
+| Scale or construct matrices | [`scale_to_rref()`](https://peasantxuan.github.io/Routbreak/reference/scale_to_rref.md), [`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md), [`colocation_to_r()`](https://peasantxuan.github.io/Routbreak/reference/colocation_to_r.md) |
 | Estimate a matrix | [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md), [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md) |
-| Propagate posterior uncertainty | [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md) |
+| Propagate and plot posterior uncertainty | [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md), [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
+
+`scale_coupling(R, factor = 0.5)` halves only the between-community
+entries; within-community transmission stays fixed and `R_ref` can
+change. This is a matrix scenario, not a calibrated travel restriction.
 
 For independent-edge negative-binomial offspring, supply
 `offspring = "nb"` and the overdispersion parameter `omega`:
@@ -207,6 +214,8 @@ Introduction-specific early-epidemic risk.
   : Total reproduction ratios
 - [`rob_table()`](https://peasantxuan.github.io/Routbreak/reference/rob_table.md)
   : Summarize outbreak risk by community
+- [`plot(`*`<routbreak_table>`*`)`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_table.md)
+  : Plot a community outbreak-risk table
 
 ## Matrix utilities
 
@@ -214,6 +223,8 @@ Prepare, scale, and diagnose reproduction matrices.
 
 - [`scale_to_rref()`](https://peasantxuan.github.io/Routbreak/reference/scale_to_rref.md)
   : Scale a reproduction matrix to a target reference ratio
+- [`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md)
+  : Scale transmission between communities
 - [`colocation_to_r()`](https://peasantxuan.github.io/Routbreak/reference/colocation_to_r.md)
   : Construct a reproduction matrix from colocation data
 - [`as_rmatrix()`](https://peasantxuan.github.io/Routbreak/reference/as_rmatrix.md)
@@ -234,6 +245,8 @@ Estimate reproduction matrices and propagate posterior uncertainty.
   : Infer a reproduction matrix from sufficient statistics
 - [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md)
   : Propagate reproduction-matrix uncertainty to outbreak risk
+- [`plot(`*`<routbreak_rob_estimate>`*`)`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_rob_estimate.md)
+  : Plot posterior outbreak-risk estimates
 
 # Articles
 
