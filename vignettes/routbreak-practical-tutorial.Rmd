@@ -24,7 +24,7 @@ options(width = 88)
 has_socialmixr <- requireNamespace("socialmixr", quietly = TRUE)
 ```
 
-## 1. Introduction and installation
+## Introduction and installation
 
 ### What does Routbreak calculate?
 
@@ -53,7 +53,7 @@ The survey-data example later in this tutorial uses `socialmixr`, a suggested
 package available from CRAN. Its bundled POLYMOD survey lets the example run
 offline; Routbreak does not download or redistribute those records.
 
-## 2. A minimal reproduction matrix
+## A minimal reproduction matrix
 
 ### How is a connected population represented?
 
@@ -94,7 +94,7 @@ stopifnot(
 )
 ```
 
-## 3. Basic Routbreak metrics
+## Basic Routbreak metrics
 
 ### What does one introduction imply for each community?
 
@@ -129,11 +129,11 @@ the connected transmission system. `R_local` alone misses exported
 transmission, while `R_total` does not account for the future paths reached by
 those exported infections.
 
-## 4. Compare the reproduction metrics
+## Compare the reproduction metrics
 
 ### How does outbreak probability vary by introduction community?
 
-```{r basic-probability-plot, fig.width=5.2, fig.height=3.1, out.width="70%", fig.align="center", fig.pos="H", fig.cap="Outbreak probability for an introduction into each community in the hypothetical three-community system."}
+```{r basic-probability-plot, fig.width=5.2, fig.height=3.1, out.width="520px", fig.align="center", fig.cap="Outbreak probability for an introduction into each community in the hypothetical three-community system."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -164,7 +164,7 @@ and therefore share one `R_ref`.
 The following plot compares the introduction-specific and local quantities
 with the common system-level reference value.
 
-```{r basic-comparison-plot, fig.width=5.4, fig.height=3.1, out.width="75%", fig.align="center", fig.pos="H", fig.cap="Outbreak, local, and reference reproduction ratios for the hypothetical three-community system."}
+```{r basic-comparison-plot, fig.width=5.4, fig.height=3.1, out.width="540px", fig.align="center", fig.cap="Outbreak, local, and reference reproduction ratios for the hypothetical three-community system."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -193,7 +193,7 @@ Overdispersed offspring and reproduction-matrix inference are covered in the
 [negative-binomial](negative-binomial.html) and
 [estimation](estimating-rob.html) tutorials.
 
-## 5. Survey-data example: age-structured contacts in Italy
+## Survey-data example: age-structured contacts in Italy
 
 ### How is the Italian contact matrix constructed?
 
@@ -340,7 +340,7 @@ rank correlation with the age-specific metrics.
 
 ### How does outbreak probability vary by introduction age group?
 
-```{r polymod-probability-plot, fig.width=7.4, fig.height=3.6, fig.pos="H", eval=has_socialmixr, fig.cap="Illustrative outbreak probability by introduction age group after scaling the Italian POLYMOD contact matrix to a reference reproduction ratio of 1.5."}
+```{r polymod-probability-plot, fig.width=7.4, fig.height=3.6, out.width="820px", eval=has_socialmixr, fig.cap="Illustrative outbreak probability by introduction age group after scaling the Italian POLYMOD contact matrix to a reference reproduction ratio of 1.5."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -368,7 +368,7 @@ epidemic.
 
 ### How do the age-specific reproduction ratios compare?
 
-```{r polymod-reproduction-plot, fig.width=7.4, fig.height=3.7, fig.pos="H", eval=has_socialmixr, fig.cap="Age-specific outbreak and local reproduction ratios for the illustrative Italian POLYMOD scenario. The horizontal line is the chosen system-level reference reproduction ratio of 1.5."}
+```{r polymod-reproduction-plot, fig.width=7.4, fig.height=3.7, out.width="820px", eval=has_socialmixr, fig.cap="Age-specific outbreak, total, and local reproduction ratios for the illustrative Italian POLYMOD scenario. The horizontal line is the chosen system-level reference reproduction ratio of 1.5."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -376,26 +376,29 @@ local({
   par(mar = c(4.8, 4.2, 3.2, 0.8))
   x_age <- seq_len(nrow(result_italy))
   matplot(
-    x_age, result_italy[c("R_ob", "R_local")], type = "o",
-    pch = c(16, 17), lty = c(1, 2), lwd = 2,
-    col = c("#0072B2", "#D55E00"), xaxt = "n",
-    ylim = range(result_italy[c("R_ob", "R_local", "R_ref")]),
+    x_age, result_italy[c("R_ob", "R_total", "R_local")], type = "o",
+    pch = c(16, 15, 17), lty = c(1, 2, 3), lwd = 2,
+    col = c("#0072B2", "#6A51A3", "#D55E00"), xaxt = "n",
+    ylim = range(result_italy[c("R_ob", "R_total", "R_local", "R_ref")]),
     xlab = "Source age group at introduction", ylab = "Reproduction ratio"
   )
-  abline(h = unique(result_italy$R_ref), lwd = 2, lty = 3, col = "#009E73")
+  abline(h = unique(result_italy$R_ref), lwd = 2, lty = 4, col = "#009E73")
   axis(1, at = x_age, labels = result_italy$community, las = 2, cex.axis = 0.72)
   legend(
     "top", inset = c(0, -0.25), xpd = NA, horiz = TRUE,
-    legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
-    col = c("#0072B2", "#D55E00", "#009E73"),
-    lty = c(1, 2, 3), pch = c(16, 17, NA), lwd = 2, bty = "n"
+    legend = c(expression(R[ob]), expression(R[total]), expression(R[local]), expression(R[ref])),
+    col = c("#0072B2", "#6A51A3", "#D55E00", "#009E73"),
+    lty = c(1, 2, 3, 4), pch = c(16, 15, 17, NA), lwd = 2, bty = "n"
   )
 })
 ```
 
-`R_local` counts infections that remain within the source age group. `R_ob`
-uses the entire age-connected system and conditions on whether transmission
-survives. The common `R_ref` remains a property of the full 17-group matrix.
+`R_local` counts infections that remain within the source age group;
+`R_total` counts its infections across all destination age groups. `R_ob`
+conditions on whether transmission survives. In this example, the Spearman
+rank correlation between `R_ob` and `R_total` is
+`r if (has_socialmixr) round(italy_spearman["R_ob", "R_total"], 3) else "shown when socialmixr is installed"`, so their rankings are closely
+aligned. The common `R_ref` remains a property of the full 17-group matrix.
 
 **Assumptions.** This example uses an unsymmetrized mean contact matrix from
 the Italian POLYMOD survey sample and a Poisson multitype branching process.
@@ -420,7 +423,7 @@ data.frame(
 )
 ```
 
-## 6. Use your own matrix
+## Use your own matrix
 
 ### What information must a matrix provide?
 

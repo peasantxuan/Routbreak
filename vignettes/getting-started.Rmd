@@ -23,6 +23,17 @@ knitr::opts_chunk$set(
 library(Routbreak)
 ```
 
+## Install Routbreak
+
+Routbreak is available from its public GitHub repository. Install it once,
+then load it in each new R session:
+
+```{r install-github, eval=FALSE}
+install.packages("remotes")
+remotes::install_github("peasantxuan/Routbreak")
+library(Routbreak)
+```
+
 ## Start with a complete analysis
 
 Routbreak describes the stochastic early phase of an epidemic in connected
@@ -74,7 +85,7 @@ replacement for `R_ref`: it describes survival-conditioned offspring for a
 particular introduction location, whereas `R_ref` characterizes growth of the
 whole coupled system.
 
-```{r first-probability-plot, fig.height=2.8, fig.cap="Outbreak probability for an introduction into each community in the hypothetical example."}
+```{r first-probability-plot, fig.width=5.2, fig.height=3.1, out.width="520px", fig.cap="Outbreak probability for an introduction into each community in the hypothetical example."}
 local({
   old_par <- par(no.readonly = TRUE)
   on.exit(par(old_par), add = TRUE)
@@ -95,18 +106,28 @@ local({
 })
 ```
 
-## Installation
-
-Routbreak is not yet available from CRAN. Install it from the public GitHub
-repository with:
-
-```{r install-github, eval=FALSE}
-install.packages("remotes")
-remotes::install_github("peasantxuan/Routbreak")
+```{r first-ratio-plot, fig.width=5.4, fig.height=3.1, out.width="540px", fig.cap="Outbreak, local, and system-level reproduction ratios for the hypothetical three-community matrix."}
+local({
+  old_par <- par(no.readonly = TRUE)
+  on.exit(par(old_par), add = TRUE)
+  par(mar = c(4.2, 4.2, 3.2, 0.8))
+  x <- seq_len(nrow(risk))
+  matplot(x, risk[c("R_ob", "R_local")], type = "o", xaxt = "n",
+          pch = c(16, 17), lty = c(1, 2), lwd = 2,
+          col = c("#0072B2", "#D55E00"),
+          ylim = range(risk[c("R_ob", "R_local", "R_ref")]),
+          xlab = "Introduction community", ylab = "Reproduction ratio")
+  abline(h = unique(risk$R_ref), col = "#009E73", lty = 3, lwd = 2)
+  axis(1, at = x, labels = risk$community)
+  legend("top", inset = c(0, -0.28), xpd = NA, horiz = TRUE,
+         legend = c(expression(R[ob]), expression(R[local]), expression(R[ref])),
+         col = c("#0072B2", "#D55E00", "#009E73"),
+         lty = c(1, 2, 3), pch = c(16, 17, NA), lwd = 2, bty = "n")
+})
 ```
 
 The [package website](https://peasantxuan.github.io/Routbreak/) provides the
-current function reference and tutorials.
+current function reference and the [practical Italian contact-data tutorial](routbreak-practical-tutorial.html).
 
 ## The four reproduction quantities
 

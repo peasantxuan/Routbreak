@@ -23,42 +23,42 @@ home:
 
 navbar:
   structure:
-    left: [get_started, reference, articles, news, about]
+    left: [home, get_started, articles, reference, news]
     right: [search, github]
   components:
+    home:
+      text: Home
+      href: index.html
     get_started:
       text: Get started
-      href: articles/getting-started.html
+      menu:
+      - text: Getting started
+        href: articles/getting-started.html
+      - text: Practical tutorial
+        href: articles/routbreak-practical-tutorial.html
     articles:
       text: Articles
       menu:
-      - text: Advanced
-      - text: Overdispersed offspring distributions
+      - text: Negative-binomial offspring
         href: articles/negative-binomial.html
-      - text: Estimating outbreak reproduction ratios
+      - text: Estimating R_ob
         href: articles/estimating-rob.html
-      - text: Applications
-      - text: Practical tutorial with Italian POLYMOD contacts
-        href: articles/routbreak-practical-tutorial.html
-    about:
-      text: About
-      href: articles/about.html
+      - text: About Routbreak
+        href: articles/about.html
     github:
       icon: fab fa-github
       aria-label: GitHub repository
       href: https://github.com/peasantxuan/Routbreak
 
 articles:
-- title: Getting started
+- title: Get started
   contents:
   - getting-started
+  - routbreak-practical-tutorial
 - title: Advanced
   contents:
   - negative-binomial
   - estimating-rob
-- title: Applications
-  contents:
-  - routbreak-practical-tutorial
 - title: About
   contents:
   - about
