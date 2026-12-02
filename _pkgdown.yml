@@ -39,6 +39,8 @@ navbar:
     articles:
       text: Articles
       menu:
+      - text: Two inference approaches
+        href: articles/inference-methods.html
       - text: Negative-binomial offspring
         href: articles/negative-binomial.html
       - text: Estimating R_ob
@@ -55,10 +57,13 @@ articles:
   contents:
   - getting-started
   - routbreak-practical-tutorial
+- title: Inference
+  contents:
+  - inference-methods
+  - estimating-rob
 - title: Advanced
   contents:
   - negative-binomial
-  - estimating-rob
 - title: About
   contents:
   - about
@@ -83,11 +88,17 @@ reference:
   - as_rmatrix
   - is_irreducible
   - matrix_diagnostics
-- title: Statistical inference
-  desc: Estimate reproduction matrices and propagate posterior uncertainty.
+- title: Full-matrix inference
+  desc: Estimate directed reproduction-matrix entries with explicit Gamma priors.
   contents:
   - infer_R
   - infer_R_sufficient
+- title: Fixed-structure inference
+  desc: Estimate one reference ratio for a known normalized mixing matrix.
+  contents:
+  - infer_rref
+- title: Posterior outbreak risk
+  contents:
   - estimate_rob
   - plot.routbreak_rob_estimate
 

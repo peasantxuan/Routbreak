@@ -1,6 +1,6 @@
 Package: Routbreak
 Title: Outbreak Reproduction Ratios in Spatially Structured Populations
-Version: 0.4.0
+Version: 0.5.0
 Authors@R: c(
     person("Boxuan", "Wang", email = "wangboxuan990617@gmail.com",
            role = c("aut", "cre")),
@@ -13,8 +13,9 @@ Description: Computes outbreak probabilities and outbreak reproduction ratios
     reproduction matrix whose rows are infection destinations and whose
     columns are infection sources. It estimates reproduction matrices from
     generation-resolved transmission counts or sufficient statistics under a
-    Gamma-Poisson model, and propagates posterior uncertainty to outbreak
-    quantities. It also provides reference, local, and total reproduction
+    Gamma-Poisson model, or a single intensity for a fixed normalized mixing
+    structure. It propagates posterior uncertainty to outbreak quantities.
+    It also provides reference, local, and total reproduction
     ratios, adjusts intercommunity transmission links, and constructs
     reproduction matrices from colocation data. Base R plot methods display
     risk summaries and posterior credible intervals.

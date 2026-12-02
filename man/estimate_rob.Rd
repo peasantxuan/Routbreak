@@ -17,9 +17,10 @@ estimate_rob(
 )
 }
 \arguments{
-\item{fit}{An object returned by \code{\link[=infer_R]{infer_R()}} or \code{\link[=infer_R_sufficient]{infer_R_sufficient()}}.}
+\item{fit}{An object returned by \code{\link[=infer_R]{infer_R()}}, \code{\link[=infer_R_sufficient]{infer_R_sufficient()}}, or
+\code{\link[=infer_rref]{infer_rref()}}.}
 
-\item{draws}{Positive integer number of posterior matrices to sample.}
+\item{draws}{Positive integer number of posterior draws to sample.}
 
 \item{seed}{Optional finite integer random seed.}
 
@@ -41,13 +42,15 @@ frame contains posterior medians and lower/upper credible limits for
 \code{R_ob}, outbreak probability, and (when requested) \code{R_ref}.
 \code{requested_draws}, \code{successful_draws}, \code{failed_draws}, \code{failures}, and
 \code{diagnostics} report the failure fraction, reasons, numerical controls,
-and Gamma-underflow replacements. If \code{return_draws = TRUE}, successful
+Gamma-underflow replacements, and scalar underflow failures. If
+\code{return_draws = TRUE}, successful
 matrix, \code{R_ob}, outbreak-probability, and optional \code{R_ref} draws are
 returned in arrays or matrices preserving community identifiers.
 }
 \description{
-Draws complete reproduction matrices from a fitted Gamma posterior and
-applies \code{\link[=outbreak_prob]{outbreak_prob()}}, \code{\link[=r_ob]{r_ob()}}, and optionally \code{\link[=r_ref]{r_ref()}} to every draw.
+Draws complete reproduction matrices from an independent-entry Gamma fit,
+or one scalar \code{r} per draw from a fixed-structure \code{\link[=infer_rref]{infer_rref()}} fit and
+constructs \code{R = r * M}. Applies \code{\link[=outbreak_prob]{outbreak_prob()}} and \code{\link[=r_ob]{r_ob()}} to every draw.
 The transmission likelihood is Poisson; negative-binomial transmission
 inference is not implied by the offspring-distribution option in
 \code{\link[=outbreak_prob]{outbreak_prob()}}. Intervals are posterior credible intervals, not
@@ -58,10 +61,11 @@ Draws that fail numerical or theoretical checks are recorded. Any failures
 produce a warning, and the function errors when their fraction exceeds
 \code{max_fail_fraction}. R's Gamma generator can underflow to exact zero for
 very small shape parameters even though a proper Gamma distribution has
-strictly positive support. Such values are replaced by the smallest
-positive normalized floating-point value and counted in the diagnostics;
-this prevents numerical underflow from creating artificial structural
-zeros.
+strictly positive support. Independent-entry underflows are replaced by
+the smallest positive normalized floating-point value and counted in the
+diagnostics; this prevents artificial structural zeros. A scalar underflow
+in a fixed-structure fit is counted as a failed draw instead of being
+assigned an arbitrary transmission intensity.
 
 Posterior draws are independent Gamma samples, not an MCMC chain, so MCMC
 convergence diagnostics do not apply. Reported quantiles still have Monte

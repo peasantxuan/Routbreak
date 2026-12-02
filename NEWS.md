@@ -1,3 +1,15 @@
+# Routbreak 0.5.0
+
+- Added `infer_rref()` for scalar reference-ratio inference with fixed,
+  spectrally normalized mixing. It supports directed transmissions and
+  complete generation incidence under distinct conditional Poisson models,
+  with a paper-style positive-flat or proper Gamma prior.
+- Extended `estimate_rob()` to propagate fixed-structure scalar posterior
+  draws through the existing outbreak-risk calculations. Existing
+  independent-entry `infer_R()` fits remain supported.
+- Added a synthetic comparison tutorial distinguishing fixed-structure and
+  full-matrix inference, their prior choices, and their uncertainty.
+
 # Routbreak 0.4.0
 
 - Added base R `plot()` methods for `rob_table()` summaries and

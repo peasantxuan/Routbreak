@@ -283,7 +283,11 @@ non-diagonal matrices and periodic continuation cases are reported rather
 than assigned an invented value. The advanced
 [overdispersion tutorial](negative-binomial.html) covers independent-edge
 negative-binomial offspring; the [inference tutorial](estimating-rob.html)
-covers estimation from directed transmission data.
+covers estimation from directed transmission data. If `R` is unknown,
+Routbreak can estimate one intensity for a reliable fixed mixing structure
+with `infer_rref()`, or separate matrix entries with `infer_R()`. The
+[two-method comparison](inference-methods.html) shows both workflows without
+changing this introductory example.
 
 ## Scientific reference
 

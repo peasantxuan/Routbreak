@@ -235,49 +235,7 @@ infer_R_sufficient <- function(S, E, prior_shape = NULL,
   ), class = "routbreak_inference")
 }
 
-#' Infer a reproduction matrix from generation-resolved transmission data
-#'
-#' Converts generation-resolved directed transmission counts into the
-#' sufficient statistics used by [infer_R_sufficient()]. For generation `t`,
-#' `Y[t, i, j]` records infections in destination `i` caused by source `j`.
-#' Source exposure at generation `t` is the number infected in source `j` at
-#' generation `t - 1`; the initially infected generation is therefore included
-#' in exposure for the first observed transmission generation.
-#'
-#' Missing source-destination rows are interpreted as zero transmissions.
-#' Duplicate generation-source-destination rows are rejected rather than
-#' silently aggregated.
-#'
-#' @param data A data frame with columns `generation`, `source`, `destination`,
-#'   and `transmissions`. Generations are positive integers beginning with the
-#'   first observed offspring generation.
-#' @param initial_cases A named vector of finite nonnegative integer counts for
-#'   generation zero. Its names define the canonical community order.
-#' @inheritParams infer_R_sufficient
-#'
-#' @return An object of class `routbreak_inference`. In addition to the fields
-#'   returned by [infer_R_sufficient()], it contains the reconstructed
-#'   array `Y` with dimensions generation by destination by source, named
-#'   `initial_cases`, and the generation-by-community matrix
-#'   `infections_by_generation` used to calculate previous-generation
-#'   exposures.
-#' @examples
-#' transmissions <- data.frame(
-#'   generation = rep(1L, 4),
-#'   source = c("A", "B", "A", "B"),
-#'   destination = c("A", "A", "B", "B"),
-#'   transmissions = c(12L, 4L, 3L, 16L)
-#' )
-#' fit <- infer_R(
-#'   transmissions, initial_cases = c(A = 10, B = 20),
-#'   prior_shape = 1, prior_rate = 1
-#' )
-#' fit$S
-#' fit$E
-#' fit$mle
-#' @export
-infer_R <- function(data, initial_cases, prior_shape = NULL,
-                    prior_rate = NULL, structural_zero = NULL) {
+.transmission_data_stats <- function(data, initial_cases) {
   required <- c("generation", "source", "destination", "transmissions")
   if (!is.data.frame(data) || !all(required %in% names(data))) {
     stop(sprintf(
@@ -359,9 +317,56 @@ infer_R <- function(data, initial_cases, prior_shape = NULL,
   dimnames(S) <- list(ids, ids)
   E <- setNames(colSums(infections[seq_len(T_max), , drop = FALSE]), ids)
 
+  list(S = S, E = E, Y = Y, infections = infections)
+}
+
+#' Infer a reproduction matrix from generation-resolved transmission data
+#'
+#' Converts generation-resolved directed transmission counts into the
+#' sufficient statistics used by [infer_R_sufficient()]. For generation `t`,
+#' `Y[t, i, j]` records infections in destination `i` caused by source `j`.
+#' Source exposure at generation `t` is the number infected in source `j` at
+#' generation `t - 1`; the initially infected generation is therefore included
+#' in exposure for the first observed transmission generation.
+#'
+#' Missing source-destination rows are interpreted as zero transmissions.
+#' Duplicate generation-source-destination rows are rejected rather than
+#' silently aggregated.
+#'
+#' @param data A data frame with columns `generation`, `source`, `destination`,
+#'   and `transmissions`. Generations are positive integers beginning with the
+#'   first observed offspring generation.
+#' @param initial_cases A named vector of finite nonnegative integer counts for
+#'   generation zero. Its names define the canonical community order.
+#' @inheritParams infer_R_sufficient
+#'
+#' @return An object of class `routbreak_inference`. In addition to the fields
+#'   returned by [infer_R_sufficient()], it contains the reconstructed
+#'   array `Y` with dimensions generation by destination by source, named
+#'   `initial_cases`, and the generation-by-community matrix
+#'   `infections_by_generation` used to calculate previous-generation
+#'   exposures.
+#' @examples
+#' transmissions <- data.frame(
+#'   generation = rep(1L, 4),
+#'   source = c("A", "B", "A", "B"),
+#'   destination = c("A", "A", "B", "B"),
+#'   transmissions = c(12L, 4L, 3L, 16L)
+#' )
+#' fit <- infer_R(
+#'   transmissions, initial_cases = c(A = 10, B = 20),
+#'   prior_shape = 1, prior_rate = 1
+#' )
+#' fit$S
+#' fit$E
+#' fit$mle
+#' @export
+infer_R <- function(data, initial_cases, prior_shape = NULL,
+                    prior_rate = NULL, structural_zero = NULL) {
+  stats <- .transmission_data_stats(data, initial_cases)
   fit <- infer_R_sufficient(
-    S = S,
-    E = E,
+    S = stats$S,
+    E = stats$E,
     prior_shape = prior_shape,
     prior_rate = prior_rate,
     structural_zero = structural_zero
@@ -369,15 +374,16 @@ infer_R <- function(data, initial_cases, prior_shape = NULL,
   fit$call <- match.call()
   fit$data_mode <- "generation-resolved"
   fit$initial_cases <- initial_cases
-  fit$Y <- Y
-  fit$infections_by_generation <- infections
+  fit$Y <- stats$Y
+  fit$infections_by_generation <- stats$infections
   fit
 }
 
 #' Propagate reproduction-matrix uncertainty to outbreak risk
 #'
-#' Draws complete reproduction matrices from a fitted Gamma posterior and
-#' applies [outbreak_prob()], [r_ob()], and optionally [r_ref()] to every draw.
+#' Draws complete reproduction matrices from an independent-entry Gamma fit,
+#' or one scalar `r` per draw from a fixed-structure [infer_rref()] fit and
+#' constructs `R = r * M`. Applies [outbreak_prob()] and [r_ob()] to every draw.
 #' The transmission likelihood is Poisson; negative-binomial transmission
 #' inference is not implied by the offspring-distribution option in
 #' [outbreak_prob()]. Intervals are posterior credible intervals, not
@@ -387,10 +393,11 @@ infer_R <- function(data, initial_cases, prior_shape = NULL,
 #' produce a warning, and the function errors when their fraction exceeds
 #' `max_fail_fraction`. R's Gamma generator can underflow to exact zero for
 #' very small shape parameters even though a proper Gamma distribution has
-#' strictly positive support. Such values are replaced by the smallest
-#' positive normalized floating-point value and counted in the diagnostics;
-#' this prevents numerical underflow from creating artificial structural
-#' zeros.
+#' strictly positive support. Independent-entry underflows are replaced by
+#' the smallest positive normalized floating-point value and counted in the
+#' diagnostics; this prevents artificial structural zeros. A scalar underflow
+#' in a fixed-structure fit is counted as a failed draw instead of being
+#' assigned an arbitrary transmission intensity.
 #'
 #' Posterior draws are independent Gamma samples, not an MCMC chain, so MCMC
 #' convergence diagnostics do not apply. Reported quantiles still have Monte
@@ -399,8 +406,9 @@ infer_R <- function(data, initial_cases, prior_shape = NULL,
 #' conditional on the successful draws and must be interpreted with the
 #' accompanying failure diagnostics.
 #'
-#' @param fit An object returned by [infer_R()] or [infer_R_sufficient()].
-#' @param draws Positive integer number of posterior matrices to sample.
+#' @param fit An object returned by [infer_R()], [infer_R_sufficient()], or
+#'   [infer_rref()].
+#' @param draws Positive integer number of posterior draws to sample.
 #' @param seed Optional finite integer random seed.
 #' @param level Credible interval level strictly between zero and one.
 #' @param return_draws If `TRUE`, include posterior matrix, outbreak-ratio, and
@@ -415,7 +423,8 @@ infer_R <- function(data, initial_cases, prior_shape = NULL,
 #'   `R_ob`, outbreak probability, and (when requested) `R_ref`.
 #'   `requested_draws`, `successful_draws`, `failed_draws`, `failures`, and
 #'   `diagnostics` report the failure fraction, reasons, numerical controls,
-#'   and Gamma-underflow replacements. If `return_draws = TRUE`, successful
+#'   Gamma-underflow replacements, and scalar underflow failures. If
+#'   `return_draws = TRUE`, successful
 #'   matrix, `R_ob`, outbreak-probability, and optional `R_ref` draws are
 #'   returned in arrays or matrices preserving community identifiers.
 #' @examples
@@ -431,9 +440,25 @@ estimate_rob <- function(fit, draws = 1000, seed = NULL, level = 0.95,
                          return_draws = FALSE, include_rref = TRUE,
                          max_fail_fraction = 0.05, tol = 1e-12,
                          max_iter = 100000) {
-  if (!inherits(fit, "routbreak_inference")) {
-    stop("`fit` must be an object returned by `infer_R()` or `infer_R_sufficient()`.",
+  structured <- inherits(fit, "routbreak_rref_inference")
+  if (!structured && !inherits(fit, "routbreak_inference")) {
+    stop("`fit` must be an object returned by `infer_R()`, `infer_R_sufficient()`, or `infer_rref()`.",
          call. = FALSE)
+  }
+  if (structured) {
+    .validate_R(fit$M, require_ids = TRUE)
+    if (!identical(rownames(fit$M), fit$community) ||
+        abs(r_ref(fit$M) - 1) > 1e-8 ||
+        !is.numeric(fit$posterior_shape) ||
+        !is.numeric(fit$posterior_rate) ||
+        length(fit$posterior_shape) != 1L ||
+        length(fit$posterior_rate) != 1L ||
+        !is.finite(fit$posterior_shape) ||
+        !is.finite(fit$posterior_rate) ||
+        fit$posterior_shape <= 0 || fit$posterior_rate <= 0) {
+      stop("The fixed-structure fit has invalid mixing or posterior parameters.",
+           call. = FALSE)
+    }
   }
   draws <- .validate_positive_integer(draws, "draws")
   .validate_flag(return_draws, "return_draws")
@@ -472,12 +497,11 @@ estimate_rob <- function(fit, draws = 1000, seed = NULL, level = 0.95,
 
   ids <- fit$community
   n <- length(ids)
-  matrix_draws <- array(
-    0,
-    dim = c(draws, n, n),
+  matrix_draws <- if (return_draws) array(
+    0, dim = c(draws, n, n),
     dimnames = list(draw = as.character(seq_len(draws)),
                     destination = ids, source = ids)
-  )
+  ) else NULL
   rob_draws <- matrix(NA_real_, draws, n,
                       dimnames = list(draw = as.character(seq_len(draws)),
                                       community = ids))
@@ -486,25 +510,43 @@ estimate_rob <- function(fit, draws = 1000, seed = NULL, level = 0.95,
   failures <- vector("list", draws)
   underflow_replacements <- 0L
 
-  sampled_edges <- !fit$structural_zero
+  sampled_edges <- if (structured) NULL else !fit$structural_zero
+  scalar_underflows <- 0L
   for (draw in seq_len(draws)) {
-    sampled <- matrix(0, n, n, dimnames = list(ids, ids))
-    sampled_values <- rgamma(
-      sum(sampled_edges),
-      shape = fit$alpha_post[sampled_edges],
-      rate = fit$beta_post[sampled_edges]
-    )
-    underflow <- sampled_values == 0
-    underflow_replacements <- underflow_replacements + sum(underflow)
-    sampled_values[underflow] <- .Machine$double.xmin
-    sampled[sampled_edges] <- sampled_values
-    matrix_draws[draw, , ] <- sampled
+    if (structured) {
+      sampled_r <- rgamma(1L, shape = fit$posterior_shape,
+                          rate = fit$posterior_rate)
+      if (!is.finite(sampled_r)) {
+        failures[[draw]] <- "Scalar Gamma posterior draw was non-finite."
+        next
+      }
+      if (sampled_r == 0) {
+        scalar_underflows <- scalar_underflows + 1L
+        failures[[draw]] <- "Scalar Gamma posterior draw underflowed to zero."
+        next
+      }
+      sampled <- sampled_r * fit$M
+    } else {
+      sampled <- matrix(0, n, n, dimnames = list(ids, ids))
+      sampled_values <- rgamma(
+        sum(sampled_edges),
+        shape = fit$alpha_post[sampled_edges],
+        rate = fit$beta_post[sampled_edges]
+      )
+      underflow <- sampled_values == 0
+      underflow_replacements <- underflow_replacements + sum(underflow)
+      sampled_values[underflow] <- .Machine$double.xmin
+      sampled[sampled_edges] <- sampled_values
+    }
+    if (return_draws) matrix_draws[draw, , ] <- sampled
 
     result <- tryCatch({
       p <- outbreak_prob(sampled, tol = tol, max_iter = max_iter)
       rob <- r_ob(sampled, p)
       list(p = p, rob = rob,
-           rref = if (include_rref) r_ref(sampled) else NA_real_)
+           rref = if (include_rref) {
+             if (structured) sampled_r else r_ref(sampled)
+           } else NA_real_)
     }, error = function(e) e)
 
     if (inherits(result, "error")) {
@@ -592,6 +634,7 @@ estimate_rob <- function(fit, draws = 1000, seed = NULL, level = 0.95,
       max_iterations = max_iter,
       failure_fraction = failure_fraction,
       gamma_underflow_replacements = underflow_replacements,
+      scalar_gamma_underflows = scalar_underflows,
       convergence = paste0(
         "Every successful draw satisfied the fixed-point residual check ",
         "implemented by outbreak_prob()."
