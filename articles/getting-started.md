@@ -53,8 +53,9 @@ named source community:
 
 - `outbreak_probability` is the probability that the branching process
   does not become extinct;
-- `R_ob` compares expected offspring conditional on epidemic emergence
-  with expected offspring conditional on extinction;
+- `R_ob` is formally the difference between mean total offspring
+  conditional on epidemic emergence and mean total offspring conditional
+  on extinction;
 - `R_local` is the diagonal entry of `R`, counting infections that
   remain in the source community;
 - `R_total` is the full source-column sum, counting infections generated
@@ -153,11 +154,42 @@ R_i^{ob}=\frac{-\log(1-p_i)}{p_i}
           =\frac{\sum_jR_{ji}p_j}{p_i}.
 ```
 
+The first expression is also the reproduction ratio an **isolated
+Poisson population** would need to have the same outbreak probability
+$`p_i`$. This is a Poisson-specific interpretation of the formal
+conditional-offspring contrast above, not a replacement for its
+definition. The corresponding negative-binomial ratio is not generally
+obtained by this transformation.
+
 Consequently, $`R_i^{ob}>1`$ whenever $`p_i>0`$. Whether `R_ob` exceeds
 one is therefore not, by itself, evidence that a community benefits from
 network connections. Compare its magnitude and spatial variation across
 introduction locations and with `R_local`, `R_total`, and the common
 `R_ref`.
+
+For a finite, nonnegative, **irreducible supercritical Poisson** matrix,
+all $`p_i`$ are positive. Applying the Collatz-Wielandt bounds to the
+positive vector $`p`$ and $`R^\mathsf{T}`$ gives
+
+``` math
+\min_i R_i^{ob}\;\leq\;R^{ref}\;\leq\;\max_i R_i^{ob}.
+```
+
+In the three-city example the quantities are:
+
+``` r
+
+c(min_R_ob = min(risk$R_ob),
+  R_ref = r_ref(R),
+  max_R_ob = max(risk$R_ob))
+#> min_R_ob    R_ref max_R_ob 
+#> 1.082992 1.105774 1.140472
+```
+
+For the supported primitive, irreducible **subcritical** Poisson
+continuation, every `R_ob` equals `R_ref`, so both bounds hold with
+equality. This statement does not extend the bound to unsupported matrix
+structures or to negative-binomial offspring.
 
 ## Further exploration: change overall transmissibility
 

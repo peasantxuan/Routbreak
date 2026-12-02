@@ -132,9 +132,9 @@ introduction into the named source community:</p>
 <code>outbreak_probability</code> is the probability that the
 branching process does not become extinct;</li>
 <li>
-<code>R_ob</code> compares expected offspring conditional on
-epidemic emergence with expected offspring conditional on
-extinction;</li>
+<code>R_ob</code> is formally the difference between mean total
+offspring conditional on epidemic emergence and mean total offspring
+conditional on extinction;</li>
 <li>
 <code>R_local</code> is the diagonal entry of <code>R</code>,
 counting infections that remain in the source community;</li>
@@ -225,6 +225,14 @@ the Poisson outbreak reproduction ratio is</p>
 R_i^{ob}=\frac{-\log(1-p_i)}{p_i}
           =\frac{\sum_jR_{ji}p_j}{p_i}.
 </annotation></semantics></math></p>
+<p>The first expression is also the reproduction ratio an
+<strong>isolated Poisson population</strong> would need to have the same
+outbreak probability
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>.
+This is a Poisson-specific interpretation of the formal
+conditional-offspring contrast above, not a replacement for its
+definition. The corresponding negative-binomial ratio is not generally
+obtained by this transformation.</p>
 <p>Consequently,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msubsup><mi>R</mi><mi>i</mi><mrow><mi>o</mi><mi>b</mi></mrow></msubsup><mo>&gt;</mo><mn>1</mn></mrow><annotation encoding="application/x-tex">R_i^{ob}&gt;1</annotation></semantics></math>
 whenever
@@ -234,13 +242,37 @@ evidence that a community benefits from network connections. Compare its
 magnitude and spatial variation across introduction locations and with
 <code>R_local</code>, <code>R_total</code>, and the common
 <code>R_ref</code>.</p>
+<p>For a finite, nonnegative, <strong>irreducible supercritical
+Poisson</strong> matrix, all
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>p</mi><mi>i</mi></msub><annotation encoding="application/x-tex">p_i</annotation></semantics></math>
+are positive. Applying the Collatz-Wielandt bounds to the positive
+vector
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>p</mi><annotation encoding="application/x-tex">p</annotation></semantics></math>
+and
+<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msup><mi>R</mi><mi>𝖳</mi></msup><annotation encoding="application/x-tex">R^\mathsf{T}</annotation></semantics></math>
+gives</p>
+<p><math display="block" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><munder><mi mathvariant="normal">min</mi><mi>i</mi></munder><msubsup><mi>R</mi><mi>i</mi><mrow><mi>o</mi><mi>b</mi></mrow></msubsup><mspace width="0.278em"></mspace><mo>≤</mo><mspace width="0.278em"></mspace><msup><mi>R</mi><mrow><mi>r</mi><mi>e</mi><mi>f</mi></mrow></msup><mspace width="0.278em"></mspace><mo>≤</mo><mspace width="0.278em"></mspace><munder><mi mathvariant="normal">max</mi><mi>i</mi></munder><msubsup><mi>R</mi><mi>i</mi><mrow><mi>o</mi><mi>b</mi></mrow></msubsup><mi>.</mi></mrow><annotation encoding="application/x-tex">
+\min_i R_i^{ob}\;\leq\;R^{ref}\;\leq\;\max_i R_i^{ob}.
+</annotation></semantics></math></p>
+<p>In the three-city example the quantities are:</p>
+<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<code class="sourceCode R"><span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>min_R_ob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">min</a></span><span class="op">(</span><span class="va">risk</span><span class="op">$</span><span class="va">R_ob</span><span class="op">)</span>,</span>
+<span>  R_ref <span class="op">=</span> <span class="fu"><a href="../reference/r_ref.html">r_ref</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span>,</span>
+<span>  max_R_ob <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/Extremes.html" class="external-link">max</a></span><span class="op">(</span><span class="va">risk</span><span class="op">$</span><span class="va">R_ob</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="co">#&gt; min_R_ob    R_ref max_R_ob </span></span>
+<span><span class="co">#&gt; 1.082992 1.105774 1.140472</span></span></code></pre></div>
+<p>For the supported primitive, irreducible <strong>subcritical</strong>
+Poisson continuation, every <code>R_ob</code> equals <code>R_ref</code>,
+so both bounds hold with equality. This statement does not extend the
+bound to unsupported matrix structures or to negative-binomial
+offspring.</p>
 </div>
 <div class="section level2">
 <h2 id="further-exploration-change-overall-transmissibility">Further exploration: change overall transmissibility<a class="anchor" aria-label="anchor" href="#further-exploration-change-overall-transmissibility"></a>
 </h2>
 <p><code><a href="../reference/scale_to_rref.html">scale_to_rref()</a></code> changes the system-level reproduction
 ratio without changing the relative entries of the matrix.</p>
-<div class="sourceCode" id="cb6"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">targets</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">1.0</span>, <span class="fl">1.2</span>, <span class="fl">1.5</span>, <span class="fl">2.0</span><span class="op">)</span></span>
 <span><span class="va">scaled_results</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/do.call.html" class="external-link">do.call</a></span><span class="op">(</span><span class="va">rbind</span>, <span class="fu"><a href="https://rdrr.io/r/base/lapply.html" class="external-link">lapply</a></span><span class="op">(</span><span class="va">targets</span>, <span class="kw">function</span><span class="op">(</span><span class="va">target</span><span class="op">)</span> <span class="op">{</span></span>
 <span>  <span class="va">scaled</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_to_rref.html">scale_to_rref</a></span><span class="op">(</span><span class="va">R</span>, <span class="va">target</span><span class="op">)</span></span>
@@ -299,7 +331,7 @@ communities. It leaves within-community entries unchanged and lets the
 system-level <code>R_ref</code> change naturally. The factor describes a
 matrix scenario, not a calibrated travel restriction: cross-community
 transmission can occur through several mechanisms.</p>
-<div class="sourceCode" id="cb7"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">R_reduced</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/scale_coupling.html">scale_coupling</a></span><span class="op">(</span><span class="va">R</span>, factor <span class="op">=</span> <span class="fl">0.5</span><span class="op">)</span></span>
 <span><span class="va">after</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R_reduced</span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
@@ -320,7 +352,7 @@ transmission can occur through several mechanisms.</p>
 </h2>
 <p><code><a href="../reference/as_rmatrix.html">as_rmatrix()</a></code> makes orientation explicit when
 reproduction means are stored as directed edges.</p>
-<div class="sourceCode" id="cb8"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">edges</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  source <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span><span class="op">)</span>,</span>
 <span>  destination <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>,</span>
@@ -347,7 +379,7 @@ zero.</p>
 <div class="section level2">
 <h2 id="check-matrix-structure">Check matrix structure<a class="anchor" aria-label="anchor" href="#check-matrix-structure"></a>
 </h2>
-<div class="sourceCode" id="cb9"><pre class="downlit sourceCode r">
+<div class="sourceCode" id="cb10"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="fu"><a href="../reference/is_irreducible.html">is_irreducible</a></span><span class="op">(</span><span class="va">R</span><span class="op">)</span></span>
 <span><span class="co">#&gt; [1] TRUE</span></span></code></pre></div>
 <p><code>TRUE</code> means every city is reachable from every other

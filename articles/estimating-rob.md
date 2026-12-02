@@ -28,45 +28,30 @@ incidence alone cannot identify every directed matrix entry. If
 $`Y_{tij}`$ counts transmissions from source $`j`$ to destination $`i`$
 in generation $`t`$, the sufficient statistics are
 $`S_{ij}=\sum_tY_{tij}`$ and $`E_j=\sum_tI_j(t-1)`$, where $`I_j(t-1)`$
-is the number of infectious source-$`j`$ cases in the preceding
-generation.
+is the number of infectious source-$`j`$ cases that could transmit in
+the preceding generation.
 
 ## Prepare transmission data
 
 Suppose 10 infectious people in A and 20 in B make up generation zero.
 The following synthetic pair records describe their 35 directed
 transmissions. Each `generation` labels the **infected person’s**
-generation; these sources belong to the preceding generation. Case IDs
-identify pairs but are not inputs to
-[`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
-after aggregation.
+generation; these sources belong to the preceding generation. Each row
+represents one directed pair.
 
 ``` r
 
-source_case_id <- c(
-  rep(paste0("A", 1:10), length.out = 12),
-  rep(paste0("B", 1:20), length.out = 4),
-  rep(paste0("A", 1:10), length.out = 3),
-  rep(paste0("B", 1:20), length.out = 16)
-)
 pairs <- data.frame(
-  source_case_id = source_case_id,
-  infected_case_id = sprintf("G1-%02d", seq_len(35)),
   generation = 1L,
   source_community = rep(c("A", "B", "A", "B"), c(12, 4, 3, 16)),
   destination_community = rep(c("A", "A", "B", "B"), c(12, 4, 3, 16))
 )
 head(pairs, 4)
-#>   source_case_id infected_case_id generation source_community
-#> 1             A1            G1-01          1                A
-#> 2             A2            G1-02          1                A
-#> 3             A3            G1-03          1                A
-#> 4             A4            G1-04          1                A
-#>   destination_community
-#> 1                     A
-#> 2                     A
-#> 3                     A
-#> 4                     A
+#>   generation source_community destination_community
+#> 1          1                A                     A
+#> 2          1                A                     A
+#> 3          1                A                     A
+#> 4          1                A                     A
 
 transmissions <- aggregate(
   rep(1L, nrow(pairs)),
@@ -112,10 +97,8 @@ study.
 ``` r
 
 community <- names(initial_cases)
-prior_shape <- matrix(2 / length(community), 2, 2,
-                      dimnames = list(community, community))
-prior_rate <- matrix(1.6, 2, 2,
-                     dimnames = list(community, community))
+prior_shape <- 1
+prior_rate <- 1.6
 fit <- infer_R(
   transmissions, initial_cases,
   prior_shape = prior_shape, prior_rate = prior_rate
@@ -130,8 +113,8 @@ fit$posterior_mean
 #> B 0.3448276 0.7870370
 ```
 
-For source $`j`$, $`E_j`$ counts infectious cases exposed to
-transmission. The maximum-likelihood estimate is
+For source $`j`$, $`E_j`$ counts infectious source cases that could
+transmit. The maximum-likelihood estimate is
 $`\widehat R_{ij}=S_{ij}/E_j`$ when $`E_j>0`$. Here the MLE has
 destination rows A/B and source columns A/B:
 $`\bigl(\begin{smallmatrix}1.2&0.2\\0.3&0.8\end{smallmatrix}\bigr)`$.
@@ -376,13 +359,15 @@ zero_fit$status["B", "A"]
 #> [1] "structural_zero"
 zero_fit$alpha_post["B", "A"]
 #> [1] NA
+is_irreducible(zero_fit$posterior_mean)
+#> [1] FALSE
 ```
 
 This edge has posterior mean zero, status `"structural_zero"`, and no
 Gamma posterior shape: it is not sampled from Gamma. The other observed
-zero remains a sampling zero with a proper posterior. Such constraints
-may make a matrix reducible; do not automatically calculate `R_ob` for
-an unsupported reducible structure.
+zero remains a sampling zero with a proper posterior. The resulting
+posterior-mean matrix is reducible, as the diagnostic shows; do not
+automatically calculate `R_ob` for an unsupported reducible structure.
 
 ## Assumptions and limitations
 

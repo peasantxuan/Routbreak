@@ -115,7 +115,7 @@ where
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>I</mi><mi>j</mi></msub><mo stretchy="false" form="prefix">(</mo><mi>t</mi><mo>−</mo><mn>1</mn><mo stretchy="false" form="postfix">)</mo></mrow><annotation encoding="application/x-tex">I_j(t-1)</annotation></semantics></math>
 is the number of infectious
 source-<math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>
-cases in the preceding generation.</p>
+cases that could transmit in the preceding generation.</p>
 </div>
 <div class="section level2">
 <h2 id="prepare-transmission-data">Prepare transmission data<a class="anchor" aria-label="anchor" href="#prepare-transmission-data"></a>
@@ -124,33 +124,19 @@ cases in the preceding generation.</p>
 zero. The following synthetic pair records describe their 35 directed
 transmissions. Each <code>generation</code> labels the <strong>infected
 person’s</strong> generation; these sources belong to the preceding
-generation. Case IDs identify pairs but are not inputs to
-<code><a href="../reference/infer_R.html">infer_R()</a></code> after aggregation.</p>
+generation. Each row represents one directed pair.</p>
 <div class="sourceCode" id="cb1"><pre class="downlit sourceCode r">
-<code class="sourceCode R"><span><span class="va">source_case_id</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span></span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">12</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"B"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">4</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">10</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">3</span><span class="op">)</span>,</span>
-<span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/paste.html" class="external-link">paste0</a></span><span class="op">(</span><span class="st">"B"</span>, <span class="fl">1</span><span class="op">:</span><span class="fl">20</span><span class="op">)</span>, length.out <span class="op">=</span> <span class="fl">16</span><span class="op">)</span></span>
-<span><span class="op">)</span></span>
-<span><span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
-<span>  source_case_id <span class="op">=</span> <span class="va">source_case_id</span>,</span>
-<span>  infected_case_id <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/sprintf.html" class="external-link">sprintf</a></span><span class="op">(</span><span class="st">"G1-%02d"</span>, <span class="fu"><a href="https://rdrr.io/r/base/seq.html" class="external-link">seq_len</a></span><span class="op">(</span><span class="fl">35</span><span class="op">)</span><span class="op">)</span>,</span>
+<code class="sourceCode R"><span><span class="va">pairs</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  generation <span class="op">=</span> <span class="fl">1L</span>,</span>
 <span>  source_community <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span>,</span>
 <span>  destination_community <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"A"</span>, <span class="st">"B"</span>, <span class="st">"B"</span><span class="op">)</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12</span>, <span class="fl">4</span>, <span class="fl">3</span>, <span class="fl">16</span><span class="op">)</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span><span class="fu"><a href="https://rdrr.io/r/utils/head.html" class="external-link">head</a></span><span class="op">(</span><span class="va">pairs</span>, <span class="fl">4</span><span class="op">)</span></span>
-<span><span class="co">#&gt;   source_case_id infected_case_id generation source_community</span></span>
-<span><span class="co">#&gt; 1             A1            G1-01          1                A</span></span>
-<span><span class="co">#&gt; 2             A2            G1-02          1                A</span></span>
-<span><span class="co">#&gt; 3             A3            G1-03          1                A</span></span>
-<span><span class="co">#&gt; 4             A4            G1-04          1                A</span></span>
-<span><span class="co">#&gt;   destination_community</span></span>
-<span><span class="co">#&gt; 1                     A</span></span>
-<span><span class="co">#&gt; 2                     A</span></span>
-<span><span class="co">#&gt; 3                     A</span></span>
-<span><span class="co">#&gt; 4                     A</span></span>
+<span><span class="co">#&gt;   generation source_community destination_community</span></span>
+<span><span class="co">#&gt; 1          1                A                     A</span></span>
+<span><span class="co">#&gt; 2          1                A                     A</span></span>
+<span><span class="co">#&gt; 3          1                A                     A</span></span>
+<span><span class="co">#&gt; 4          1                A                     A</span></span>
 <span></span>
 <span><span class="va">transmissions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/stats/aggregate.html" class="external-link">aggregate</a></span><span class="op">(</span></span>
 <span>  <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fu"><a href="https://rdrr.io/r/base/nrow.html" class="external-link">nrow</a></span><span class="op">(</span><span class="va">pairs</span><span class="op">)</span><span class="op">)</span>,</span>
@@ -192,10 +178,8 @@ source-column total has the stated prior. This is an illustration;
 substantive prior choices should reflect the study.</p>
 <div class="sourceCode" id="cb2"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">community</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/names.html" class="external-link">names</a></span><span class="op">(</span><span class="va">initial_cases</span><span class="op">)</span></span>
-<span><span class="va">prior_shape</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">2</span> <span class="op">/</span> <span class="fu"><a href="https://rdrr.io/r/base/length.html" class="external-link">length</a></span><span class="op">(</span><span class="va">community</span><span class="op">)</span>, <span class="fl">2</span>, <span class="fl">2</span>,</span>
-<span>                      dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">community</span>, <span class="va">community</span><span class="op">)</span><span class="op">)</span></span>
-<span><span class="va">prior_rate</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fl">1.6</span>, <span class="fl">2</span>, <span class="fl">2</span>,</span>
-<span>                     dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">community</span>, <span class="va">community</span><span class="op">)</span><span class="op">)</span></span>
+<span><span class="va">prior_shape</span> <span class="op">&lt;-</span> <span class="fl">1</span></span>
+<span><span class="va">prior_rate</span> <span class="op">&lt;-</span> <span class="fl">1.6</span></span>
 <span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="../reference/infer_R.html">infer_R</a></span><span class="op">(</span></span>
 <span>  <span class="va">transmissions</span>, <span class="va">initial_cases</span>,</span>
 <span>  prior_shape <span class="op">=</span> <span class="va">prior_shape</span>, prior_rate <span class="op">=</span> <span class="va">prior_rate</span></span>
@@ -211,8 +195,8 @@ substantive prior choices should reflect the study.</p>
 <p>For source
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mi>j</mi><annotation encoding="application/x-tex">j</annotation></semantics></math>,
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><msub><mi>E</mi><mi>j</mi></msub><annotation encoding="application/x-tex">E_j</annotation></semantics></math>
-counts infectious cases exposed to transmission. The maximum-likelihood
-estimate is
+counts infectious source cases that could transmit. The
+maximum-likelihood estimate is
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mover><mi>R</mi><mo accent="true">̂</mo></mover><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>=</mo><msub><mi>S</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mi>/</mi><msub><mi>E</mi><mi>j</mi></msub></mrow><annotation encoding="application/x-tex">\widehat R_{ij}=S_{ij}/E_j</annotation></semantics></math>
 when
 <math display="inline" xmlns="http://www.w3.org/1998/Math/MathML"><semantics><mrow><msub><mi>E</mi><mi>j</mi></msub><mo>&gt;</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">E_j&gt;0</annotation></semantics></math>.
@@ -443,13 +427,15 @@ uses a genuine zero count.</p>
 <span><span class="va">zero_fit</span><span class="op">$</span><span class="va">status</span><span class="op">[</span><span class="st">"B"</span>, <span class="st">"A"</span><span class="op">]</span></span>
 <span><span class="co">#&gt; [1] "structural_zero"</span></span>
 <span><span class="va">zero_fit</span><span class="op">$</span><span class="va">alpha_post</span><span class="op">[</span><span class="st">"B"</span>, <span class="st">"A"</span><span class="op">]</span></span>
-<span><span class="co">#&gt; [1] NA</span></span></code></pre></div>
+<span><span class="co">#&gt; [1] NA</span></span>
+<span><span class="fu"><a href="../reference/is_irreducible.html">is_irreducible</a></span><span class="op">(</span><span class="va">zero_fit</span><span class="op">$</span><span class="va">posterior_mean</span><span class="op">)</span></span>
+<span><span class="co">#&gt; [1] FALSE</span></span></code></pre></div>
 <p>This edge has posterior mean zero, status
 <code>"structural_zero"</code>, and no Gamma posterior shape: it is not
 sampled from Gamma. The other observed zero remains a sampling zero with
-a proper posterior. Such constraints may make a matrix reducible; do not
-automatically calculate <code>R_ob</code> for an unsupported reducible
-structure.</p>
+a proper posterior. The resulting posterior-mean matrix is reducible, as
+the diagnostic shows; do not automatically calculate <code>R_ob</code>
+for an unsupported reducible structure.</p>
 </div>
 <div class="section level2">
 <h2 id="assumptions-and-limitations">Assumptions and limitations<a class="anchor" aria-label="anchor" href="#assumptions-and-limitations"></a>
