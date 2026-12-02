@@ -3,6 +3,7 @@
 ^pkgdown$
 ^docs$
 ^preview-pdfs$
+^audit-private$
 ^tmp$
 ^\.github$
 ^vignettes/routbreak-practical-tutorial\.Rmd$

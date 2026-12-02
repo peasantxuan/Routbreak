@@ -1,6 +1,5 @@
 make_tutorial_fit <- function(total_shape = 2, total_rate = 1.6,
                               multiplier = 1L) {
-  ids <- c("A", "B")
   counts <- c(12L, 4L, 3L, 16L) * multiplier
   transmissions <- data.frame(
     generation = rep(1L, 4),
@@ -10,10 +9,8 @@ make_tutorial_fit <- function(total_shape = 2, total_rate = 1.6,
   )
   infer_R(
     transmissions, c(A = 10L, B = 20L) * multiplier,
-    prior_shape = matrix(total_shape / 2, 2, 2,
-                         dimnames = list(ids, ids)),
-    prior_rate = matrix(total_rate, 2, 2,
-                        dimnames = list(ids, ids))
+    prior_shape = total_shape / 2,
+    prior_rate = total_rate
   )
 }
 
@@ -86,4 +83,5 @@ test_that("tutorial structural zero is separate from an observed zero", {
   expect_true(is.na(fit$alpha_post["B", "A"]))
   expect_identical(fit$status["A", "B"], "identified")
   expect_gt(fit$posterior_mean["A", "B"], 0)
+  expect_false(is_irreducible(fit$posterior_mean))
 })
