@@ -36,15 +36,26 @@ Prepare, scale, and diagnose reproduction matrices.
 - [`matrix_diagnostics()`](https://peasantxuan.github.io/Routbreak/reference/matrix_diagnostics.md)
   : Diagnose connected components and periodicity
 
-## Statistical inference
+## Full-matrix inference
 
-Estimate reproduction matrices and propagate posterior uncertainty.
+Estimate directed reproduction-matrix entries with explicit Gamma
+priors.
 
 - [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
   : Infer a reproduction matrix from generation-resolved transmission
   data
 - [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md)
   : Infer a reproduction matrix from sufficient statistics
+
+## Fixed-structure inference
+
+Estimate one reference ratio for a known normalized mixing matrix.
+
+- [`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md)
+  : Infer the reference reproduction ratio with fixed mixing structure
+
+## Posterior outbreak risk
+
 - [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md)
   : Propagate reproduction-matrix uncertainty to outbreak risk
 - [`plot(`*`<routbreak_rob_estimate>`*`)`](https://peasantxuan.github.io/Routbreak/reference/plot.routbreak_rob_estimate.md)

@@ -24,8 +24,9 @@ reference](https://peasantxuan.github.io/Routbreak/reference/) ·
 inference](https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html)
 
 The package supports Poisson and independent-edge negative-binomial
-offspring models, matrix diagnostics, and independent-entry
-Poisson–Gamma inference from early transmission data.
+offspring models, matrix diagnostics, fixed-structure scalar inference,
+and independent-entry Poisson–Gamma inference from early transmission
+data.
 
 ## Installation
 
@@ -78,7 +79,8 @@ ratios, and the common reference reproduction ratio (`R_ref`).
 | Calculate individual quantities | [`outbreak_prob()`](https://peasantxuan.github.io/Routbreak/reference/outbreak_prob.md), [`r_ob()`](https://peasantxuan.github.io/Routbreak/reference/r_ob.md), [`r_ref()`](https://peasantxuan.github.io/Routbreak/reference/r_ref.md), [`r_local()`](https://peasantxuan.github.io/Routbreak/reference/r_local.md), [`r_total()`](https://peasantxuan.github.io/Routbreak/reference/r_total.md) |
 | Import and inspect matrices | [`as_rmatrix()`](https://peasantxuan.github.io/Routbreak/reference/as_rmatrix.md), [`is_irreducible()`](https://peasantxuan.github.io/Routbreak/reference/is_irreducible.md), [`matrix_diagnostics()`](https://peasantxuan.github.io/Routbreak/reference/matrix_diagnostics.md) |
 | Scale or construct matrices | [`scale_to_rref()`](https://peasantxuan.github.io/Routbreak/reference/scale_to_rref.md), [`scale_coupling()`](https://peasantxuan.github.io/Routbreak/reference/scale_coupling.md), [`colocation_to_r()`](https://peasantxuan.github.io/Routbreak/reference/colocation_to_r.md) |
-| Estimate a matrix | [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md), [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md) |
+| Estimate one intensity for fixed mixing | [`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md) |
+| Estimate each matrix entry | [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md), [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md) |
 | Propagate and plot posterior uncertainty | [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md), [`plot()`](https://rdrr.io/r/graphics/plot.default.html) |
 
 `scale_coupling(R, factor = 0.5)` halves only the between-community
@@ -93,13 +95,16 @@ For independent-edge negative-binomial offspring, supply
 rob_table(R, offspring = "nb", omega = 0.7)
 ```
 
-## Estimation requires an explicit prior
+## When the reproduction matrix is unknown
 
-The Poisson–Gamma inference module estimates directed matrix entries
-from generation-resolved transmission links or sufficient statistics.
-Users must provide proper Gamma shape and rate parameters. A universal
-per-edge prior is not supplied because its implied prior for total
-reproduction changes with the number of communities.
+With a reliable normalized mixing matrix `M`,
+[`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md)
+estimates only the overall intensity `r` in `R = r * M`. Its default
+positive-flat prior matches the paper’s scalar prior; a proper Gamma
+prior can be selected. With directed transmission counts,
+[`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
+instead estimates each matrix entry and requires explicit proper Gamma
+shape and rate parameters.
 
 ``` r
 
@@ -110,13 +115,19 @@ transmissions <- data.frame(
   transmissions = c(12L, 4L, 3L, 16L)
 )
 
-fit <- infer_R(
+ids <- c("A", "B")
+M <- scale_to_rref(matrix(c(0.8, 0.2, 0.3, 0.7), 2,
+                            byrow = TRUE, dimnames = list(ids, ids)), 1)
+fit_fixed <- infer_rref(transmissions, c(A = 10, B = 20), M)
+fit_fixed$posterior_interval
+
+fit_full <- infer_R(
   transmissions,
   initial_cases = c(A = 10, B = 20),
   prior_shape = 1,
   prior_rate = 1.6
 )
-fit$mle
+fit_full$mle
 ```
 
 Scalar priors apply to every non-structural edge; matrices allow
@@ -143,6 +154,8 @@ Advanced tutorials:
   distributions](https://peasantxuan.github.io/Routbreak/articles/negative-binomial.html)
 - [Estimating outbreak reproduction ratios from early transmission
   data](https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html)
+- [Two approaches to estimating outbreak
+  risk](https://peasantxuan.github.io/Routbreak/articles/inference-methods.html)
 
 The practical tutorial uses `socialmixr`’s Italian POLYMOD survey
 interface to estimate a 17-age-group mean contact matrix. Under an

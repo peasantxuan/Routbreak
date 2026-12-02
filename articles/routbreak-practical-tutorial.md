@@ -403,7 +403,7 @@ age-specific risks for a pathogen or time period.
 Package versions used to generate this example:
 
     #>      package version
-    #> 1  Routbreak   0.4.0
+    #> 1  Routbreak   0.5.0
     #> 2 socialmixr   0.7.0
 
 ## Use your own matrix

@@ -1,12 +1,13 @@
 # Propagate reproduction-matrix uncertainty to outbreak risk
 
-Draws complete reproduction matrices from a fitted Gamma posterior and
-applies
-[`outbreak_prob()`](https://peasantxuan.github.io/Routbreak/reference/outbreak_prob.md),
-[`r_ob()`](https://peasantxuan.github.io/Routbreak/reference/r_ob.md),
-and optionally
-[`r_ref()`](https://peasantxuan.github.io/Routbreak/reference/r_ref.md)
-to every draw. The transmission likelihood is Poisson; negative-binomial
+Draws complete reproduction matrices from an independent-entry Gamma
+fit, or one scalar `r` per draw from a fixed-structure
+[`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md)
+fit and constructs `R = r * M`. Applies
+[`outbreak_prob()`](https://peasantxuan.github.io/Routbreak/reference/outbreak_prob.md)
+and
+[`r_ob()`](https://peasantxuan.github.io/Routbreak/reference/r_ob.md) to
+every draw. The transmission likelihood is Poisson; negative-binomial
 transmission inference is not implied by the offspring-distribution
 option in
 [`outbreak_prob()`](https://peasantxuan.github.io/Routbreak/reference/outbreak_prob.md).
@@ -34,13 +35,14 @@ estimate_rob(
 - fit:
 
   An object returned by
-  [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
+  [`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md),
+  [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md),
   or
-  [`infer_R_sufficient()`](https://peasantxuan.github.io/Routbreak/reference/infer_R_sufficient.md).
+  [`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md).
 
 - draws:
 
-  Positive integer number of posterior matrices to sample.
+  Positive integer number of posterior draws to sample.
 
 - seed:
 
@@ -75,10 +77,11 @@ An object of class `routbreak_rob_estimate`. Its `summary` data frame
 contains posterior medians and lower/upper credible limits for `R_ob`,
 outbreak probability, and (when requested) `R_ref`. `requested_draws`,
 `successful_draws`, `failed_draws`, `failures`, and `diagnostics` report
-the failure fraction, reasons, numerical controls, and Gamma-underflow
-replacements. If `return_draws = TRUE`, successful matrix, `R_ob`,
-outbreak-probability, and optional `R_ref` draws are returned in arrays
-or matrices preserving community identifiers.
+the failure fraction, reasons, numerical controls, Gamma-underflow
+replacements, and scalar underflow failures. If `return_draws = TRUE`,
+successful matrix, `R_ob`, outbreak-probability, and optional `R_ref`
+draws are returned in arrays or matrices preserving community
+identifiers.
 
 ## Details
 
@@ -86,10 +89,12 @@ Draws that fail numerical or theoretical checks are recorded. Any
 failures produce a warning, and the function errors when their fraction
 exceeds `max_fail_fraction`. R's Gamma generator can underflow to exact
 zero for very small shape parameters even though a proper Gamma
-distribution has strictly positive support. Such values are replaced by
-the smallest positive normalized floating-point value and counted in the
-diagnostics; this prevents numerical underflow from creating artificial
-structural zeros.
+distribution has strictly positive support. Independent-entry underflows
+are replaced by the smallest positive normalized floating-point value
+and counted in the diagnostics; this prevents artificial structural
+zeros. A scalar underflow in a fixed-structure fit is counted as a
+failed draw instead of being assigned an arbitrary transmission
+intensity.
 
 Posterior draws are independent Gamma samples, not an MCMC chain, so
 MCMC convergence diagnostics do not apply. Reported quantiles still have
@@ -124,6 +129,9 @@ estimate$diagnostics
 #> [1] 0
 #> 
 #> $gamma_underflow_replacements
+#> [1] 0
+#> 
+#> $scalar_gamma_underflows
 #> [1] 0
 #> 
 #> $convergence

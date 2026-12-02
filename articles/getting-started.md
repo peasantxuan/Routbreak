@@ -309,7 +309,15 @@ rather than assigned an invented value. The advanced [overdispersion
 tutorial](https://peasantxuan.github.io/Routbreak/articles/negative-binomial.md)
 covers independent-edge negative-binomial offspring; the [inference
 tutorial](https://peasantxuan.github.io/Routbreak/articles/estimating-rob.md)
-covers estimation from directed transmission data.
+covers estimation from directed transmission data. If `R` is unknown,
+Routbreak can estimate one intensity for a reliable fixed mixing
+structure with
+[`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md),
+or separate matrix entries with
+[`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md).
+The [two-method
+comparison](https://peasantxuan.github.io/Routbreak/articles/inference-methods.md)
+shows both workflows without changing this introductory example.
 
 ## Scientific reference
 

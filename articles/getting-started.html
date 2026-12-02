@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
+<li><a class="dropdown-item" href="../articles/inference-methods.html">Two inference approaches</a></li>
+    <li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
     <li><a class="dropdown-item" href="../articles/estimating-rob.html">Estimating R_ob</a></li>
     <li><a class="dropdown-item" href="../articles/about.html">About Routbreak</a></li>
   </ul>
@@ -368,7 +369,12 @@ communities. General reducible non-diagonal matrices and periodic
 continuation cases are reported rather than assigned an invented value.
 The advanced <a href="negative-binomial.html">overdispersion
 tutorial</a> covers independent-edge negative-binomial offspring; the <a href="estimating-rob.html">inference tutorial</a> covers estimation from
-directed transmission data.</p>
+directed transmission data. If <code>R</code> is unknown, Routbreak can
+estimate one intensity for a reliable fixed mixing structure with
+<code><a href="../reference/infer_rref.html">infer_rref()</a></code>, or separate matrix entries with
+<code><a href="../reference/infer_R.html">infer_R()</a></code>. The <a href="inference-methods.html">two-method
+comparison</a> shows both workflows without changing this introductory
+example.</p>
 </div>
 <div class="section level2">
 <h2 id="scientific-reference">Scientific reference<a class="anchor" aria-label="anchor" href="#scientific-reference"></a>

@@ -10,6 +10,16 @@ counts for each directed edge; proper Gamma priors describe uncertainty
 before observing these counts. The method follows Wang and Valdano
 (2026), <https://doi.org/10.1371/journal.pcbi.1014425>.
 
+Routbreak offers two inference strategies:
+[infer_rref()](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md)
+estimates one global intensity for a fixed normalized mixing structure,
+while
+[infer_R()](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
+estimates separate matrix entries. This article focuses on the latter.
+See [Two approaches to estimating outbreak
+risk](https://peasantxuan.github.io/Routbreak/articles/inference-methods.md)
+for a comparison on the same synthetic data.
+
 The result is a posterior distribution over complete matrices. Applying
 [`estimate_rob()`](https://peasantxuan.github.io/Routbreak/reference/estimate_rob.md)
 to these matrices gives posterior uncertainty for outbreak probability
@@ -389,3 +399,13 @@ an unsupported reducible structure.
   Inspect `posterior$diagnostics` for failed calculations and numerical
   Gamma underflows; intervals use successful draws and have finite Monte
   Carlo error.
+
+Use
+[`infer_rref()`](https://peasantxuan.github.io/Routbreak/reference/infer_rref.md)
+when an externally supported, normalized mixing matrix can reasonably be
+held fixed. Use
+[`infer_R()`](https://peasantxuan.github.io/Routbreak/reference/infer_R.md)
+when complete directed transmission observations can inform separate
+matrix entries. The [comparison
+article](https://peasantxuan.github.io/Routbreak/articles/inference-methods.md)
+shows how the assumptions affect uncertainty.

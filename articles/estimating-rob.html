@@ -26,7 +26,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -46,7 +46,8 @@
 <li class="active nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
+<li><a class="dropdown-item" href="../articles/inference-methods.html">Two inference approaches</a></li>
+    <li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
     <li><a class="dropdown-item" href="../articles/estimating-rob.html">Estimating R_ob</a></li>
     <li><a class="dropdown-item" href="../articles/about.html">About Routbreak</a></li>
   </ul>
@@ -90,6 +91,10 @@ one infectious person from source community <code>j</code>. The
 likelihood assumes independent Poisson counts for each directed edge;
 proper Gamma priors describe uncertainty before observing these counts.
 The method follows Wang and Valdano (2026), <a href="https://doi.org/10.1371/journal.pcbi.1014425" class="external-link uri">https://doi.org/10.1371/journal.pcbi.1014425</a>.</p>
+<p>Routbreak offers two inference strategies: <a href="../reference/infer_rref.html">infer_rref()</a> estimates one
+global intensity for a fixed normalized mixing structure, while <a href="../reference/infer_R.html">infer_R()</a> estimates separate matrix
+entries. This article focuses on the latter. See <a href="inference-methods.html">Two approaches to estimating outbreak
+risk</a> for a comparison on the same synthetic data.</p>
 <p>The result is a posterior distribution over complete matrices.
 Applying <code><a href="../reference/estimate_rob.html">estimate_rob()</a></code> to these matrices gives posterior
 uncertainty for outbreak probability and <code>R_ob</code>, conditional
@@ -464,6 +469,11 @@ Inspect <code>posterior$diagnostics</code> for failed calculations and
 numerical Gamma underflows; intervals use successful draws and have
 finite Monte Carlo error.</li>
 </ul>
+<p>Use <code><a href="../reference/infer_rref.html">infer_rref()</a></code> when an externally supported,
+normalized mixing matrix can reasonably be held fixed. Use
+<code><a href="../reference/infer_R.html">infer_R()</a></code> when complete directed transmission observations
+can inform separate matrix entries. The <a href="inference-methods.html">comparison article</a> shows how the
+assumptions affect uncertainty.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>

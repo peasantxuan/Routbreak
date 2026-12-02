@@ -31,7 +31,7 @@
 
     <a class="navbar-brand me-2" href="index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -51,7 +51,8 @@
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
   <ul class="dropdown-menu" aria-labelledby="dropdown-articles">
-<li><a class="dropdown-item" href="articles/negative-binomial.html">Negative-binomial offspring</a></li>
+<li><a class="dropdown-item" href="articles/inference-methods.html">Two inference approaches</a></li>
+    <li><a class="dropdown-item" href="articles/negative-binomial.html">Negative-binomial offspring</a></li>
     <li><a class="dropdown-item" href="articles/estimating-rob.html">Estimating R_ob</a></li>
     <li><a class="dropdown-item" href="articles/about.html">About Routbreak</a></li>
   </ul>
@@ -83,7 +84,7 @@
 <p><a href="https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml" class="external-link"><img src="https://github.com/peasantxuan/Routbreak/actions/workflows/R-CMD-check.yaml/badge.svg" alt="R-CMD-check"></a> <a href="https://peasantxuan.github.io/Routbreak/"><img src="https://img.shields.io/badge/docs-pkgdown-087a8c.svg" alt="Documentation"></a></p>
 <p>Routbreak calculates introduction-specific epidemic emergence probabilities and outbreak reproduction ratios using multitype branching processes. <code>R_ref</code> describes the global reproduction threshold. Outbreak probability and <code>R_ob</code> describe the risk for an introduction into a particular population group.</p>
 <p><a href="https://peasantxuan.github.io/Routbreak/articles/getting-started.html">Get started</a> · <a href="https://peasantxuan.github.io/Routbreak/articles/routbreak-practical-tutorial.html">Practical tutorial</a> · <a href="https://peasantxuan.github.io/Routbreak/reference/">Function reference</a> · <a href="https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html">Advanced inference</a></p>
-<p>The package supports Poisson and independent-edge negative-binomial offspring models, matrix diagnostics, and independent-entry Poisson–Gamma inference from early transmission data.</p>
+<p>The package supports Poisson and independent-edge negative-binomial offspring models, matrix diagnostics, fixed-structure scalar inference, and independent-entry Poisson–Gamma inference from early transmission data.</p>
 </div>
 <div class="section level2">
 <h2 id="installation">Installation<a class="anchor" aria-label="anchor" href="#installation"></a>
@@ -157,7 +158,11 @@
 </td>
 </tr>
 <tr>
-<td>Estimate a matrix</td>
+<td>Estimate one intensity for fixed mixing</td>
+<td><code><a href="reference/infer_rref.html">infer_rref()</a></code></td>
+</tr>
+<tr>
+<td>Estimate each matrix entry</td>
 <td>
 <code><a href="reference/infer_R.html">infer_R()</a></code>, <code><a href="reference/infer_R_sufficient.html">infer_R_sufficient()</a></code>
 </td>
@@ -176,9 +181,9 @@
 <code class="sourceCode R"><span><span class="fu"><a href="reference/rob_table.html">rob_table</a></span><span class="op">(</span><span class="va">R</span>, offspring <span class="op">=</span> <span class="st">"nb"</span>, omega <span class="op">=</span> <span class="fl">0.7</span><span class="op">)</span></span></code></pre></div>
 </div>
 <div class="section level2">
-<h2 id="estimation-requires-an-explicit-prior">Estimation requires an explicit prior<a class="anchor" aria-label="anchor" href="#estimation-requires-an-explicit-prior"></a>
+<h2 id="when-the-reproduction-matrix-is-unknown">When the reproduction matrix is unknown<a class="anchor" aria-label="anchor" href="#when-the-reproduction-matrix-is-unknown"></a>
 </h2>
-<p>The Poisson–Gamma inference module estimates directed matrix entries from generation-resolved transmission links or sufficient statistics. Users must provide proper Gamma shape and rate parameters. A universal per-edge prior is not supplied because its implied prior for total reproduction changes with the number of communities.</p>
+<p>With a reliable normalized mixing matrix <code>M</code>, <code><a href="reference/infer_rref.html">infer_rref()</a></code> estimates only the overall intensity <code>r</code> in <code>R = r * M</code>. Its default positive-flat prior matches the paper’s scalar prior; a proper Gamma prior can be selected. With directed transmission counts, <code><a href="reference/infer_R.html">infer_R()</a></code> instead estimates each matrix entry and requires explicit proper Gamma shape and rate parameters.</p>
 <div class="sourceCode" id="cb4"><pre class="downlit sourceCode r">
 <code class="sourceCode R"><span><span class="va">transmissions</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/data.frame.html" class="external-link">data.frame</a></span><span class="op">(</span></span>
 <span>  generation <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/rep.html" class="external-link">rep</a></span><span class="op">(</span><span class="fl">1L</span>, <span class="fl">4</span><span class="op">)</span>,</span>
@@ -187,13 +192,19 @@
 <span>  transmissions <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">12L</span>, <span class="fl">4L</span>, <span class="fl">3L</span>, <span class="fl">16L</span><span class="op">)</span></span>
 <span><span class="op">)</span></span>
 <span></span>
-<span><span class="va">fit</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/infer_R.html">infer_R</a></span><span class="op">(</span></span>
+<span><span class="va">ids</span> <span class="op">&lt;-</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="st">"A"</span>, <span class="st">"B"</span><span class="op">)</span></span>
+<span><span class="va">M</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/scale_to_rref.html">scale_to_rref</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/matrix.html" class="external-link">matrix</a></span><span class="op">(</span><span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span><span class="fl">0.8</span>, <span class="fl">0.2</span>, <span class="fl">0.3</span>, <span class="fl">0.7</span><span class="op">)</span>, <span class="fl">2</span>,</span>
+<span>                            byrow <span class="op">=</span> <span class="cn">TRUE</span>, dimnames <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/list.html" class="external-link">list</a></span><span class="op">(</span><span class="va">ids</span>, <span class="va">ids</span><span class="op">)</span><span class="op">)</span>, <span class="fl">1</span><span class="op">)</span></span>
+<span><span class="va">fit_fixed</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/infer_rref.html">infer_rref</a></span><span class="op">(</span><span class="va">transmissions</span>, <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>A <span class="op">=</span> <span class="fl">10</span>, B <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>, <span class="va">M</span><span class="op">)</span></span>
+<span><span class="va">fit_fixed</span><span class="op">$</span><span class="va">posterior_interval</span></span>
+<span></span>
+<span><span class="va">fit_full</span> <span class="op">&lt;-</span> <span class="fu"><a href="reference/infer_R.html">infer_R</a></span><span class="op">(</span></span>
 <span>  <span class="va">transmissions</span>,</span>
 <span>  initial_cases <span class="op">=</span> <span class="fu"><a href="https://rdrr.io/r/base/c.html" class="external-link">c</a></span><span class="op">(</span>A <span class="op">=</span> <span class="fl">10</span>, B <span class="op">=</span> <span class="fl">20</span><span class="op">)</span>,</span>
 <span>  prior_shape <span class="op">=</span> <span class="fl">1</span>,</span>
 <span>  prior_rate <span class="op">=</span> <span class="fl">1.6</span></span>
 <span><span class="op">)</span></span>
-<span><span class="va">fit</span><span class="op">$</span><span class="va">mle</span></span></code></pre></div>
+<span><span class="va">fit_full</span><span class="op">$</span><span class="va">mle</span></span></code></pre></div>
 <p>Scalar priors apply to every non-structural edge; matrices allow edge-specific elicitation. The inference tutorial demonstrates how to start from a prior on each source’s total reproduction and allocate it across destinations.</p>
 </div>
 <div class="section level2">
@@ -211,6 +222,7 @@
 <ul>
 <li><a href="https://peasantxuan.github.io/Routbreak/articles/negative-binomial.html">Overdispersed offspring distributions</a></li>
 <li><a href="https://peasantxuan.github.io/Routbreak/articles/estimating-rob.html">Estimating outbreak reproduction ratios from early transmission data</a></li>
+<li><a href="https://peasantxuan.github.io/Routbreak/articles/inference-methods.html">Two approaches to estimating outbreak risk</a></li>
 </ul>
 <p>The practical tutorial uses <code>socialmixr</code>’s Italian POLYMOD survey interface to estimate a 17-age-group mean contact matrix. Under an explicitly illustrative uniform per-contact transmission assumption, it transposes that matrix to Routbreak’s destination-row/source-column convention and normalizes it to <code>R_ref = 1.5</code>. The resulting reproduction matrix is a teaching scenario, not a directly observed estimate for an Italian epidemic. Routbreak does not copy or redistribute the POLYMOD records or the derived matrix; the website builds the example through the suggested CRAN package <code>socialmixr</code>. The underlying POLYMOD dataset is version 1.1, DOI 10.5281/zenodo.1157934, licensed CC BY-NC 4.0.</p>
 </div>

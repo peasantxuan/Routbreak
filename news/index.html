@@ -7,7 +7,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">Routbreak</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.4.0</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.5.0</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -23,7 +23,8 @@
   </ul></li>
 <li class="nav-item dropdown">
   <button class="nav-link dropdown-toggle" type="button" id="dropdown-articles" data-bs-toggle="dropdown" aria-expanded="false" aria-haspopup="true">Articles</button>
-  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
+  <ul class="dropdown-menu" aria-labelledby="dropdown-articles"><li><a class="dropdown-item" href="../articles/inference-methods.html">Two inference approaches</a></li>
+    <li><a class="dropdown-item" href="../articles/negative-binomial.html">Negative-binomial offspring</a></li>
     <li><a class="dropdown-item" href="../articles/estimating-rob.html">Estimating R_ob</a></li>
     <li><a class="dropdown-item" href="../articles/about.html">About Routbreak</a></li>
   </ul></li>
@@ -43,6 +44,12 @@
       <small>Source: <a href="https://github.com/peasantxuan/Routbreak/blob/main/NEWS.md" class="external-link"><code>NEWS.md</code></a></small>
     </div>
 
+    <div class="section level2">
+<h2 class="pkg-version" data-toc-text="0.5.0" id="routbreak-050">Routbreak 0.5.0<a class="anchor" aria-label="anchor" href="#routbreak-050"></a></h2>
+<ul><li>Added <code><a href="../reference/infer_rref.html">infer_rref()</a></code> for scalar reference-ratio inference with fixed, spectrally normalized mixing. It supports directed transmissions and complete generation incidence under distinct conditional Poisson models, with a paper-style positive-flat or proper Gamma prior.</li>
+<li>Extended <code><a href="../reference/estimate_rob.html">estimate_rob()</a></code> to propagate fixed-structure scalar posterior draws through the existing outbreak-risk calculations. Existing independent-entry <code><a href="../reference/infer_R.html">infer_R()</a></code> fits remain supported.</li>
+<li>Added a synthetic comparison tutorial distinguishing fixed-structure and full-matrix inference, their prior choices, and their uncertainty.</li>
+</ul></div>
     <div class="section level2">
 <h2 class="pkg-version" data-toc-text="0.4.0" id="routbreak-040">Routbreak 0.4.0<a class="anchor" aria-label="anchor" href="#routbreak-040"></a></h2>
 <ul><li>Added base R <code><a href="https://rdrr.io/r/graphics/plot.default.html" class="external-link">plot()</a></code> methods for <code><a href="../reference/rob_table.html">rob_table()</a></code> summaries and <code><a href="../reference/estimate_rob.html">estimate_rob()</a></code> posterior credible intervals.</li>
